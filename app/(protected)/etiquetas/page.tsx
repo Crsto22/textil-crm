@@ -6,7 +6,7 @@ import {
   PencilSquareIcon,
   TrashIcon,
   TagIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import {
   Dialog,
   DialogContent,

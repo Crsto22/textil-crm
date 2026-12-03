@@ -7,8 +7,8 @@ import {
   BuildingLibraryIcon,
   CreditCardIcon,
   DevicePhoneMobileIcon,
-} from "@heroicons/react/24/outline"
-import { Loader2, Pencil, Plus, WalletCards, X } from "lucide-react"
+} from "@/components/icons/heroicons"
+import { Loader2, Pencil, Plus, WalletCards, X } from "@/components/icons/lucide"
 import { toast } from "sonner"
 
 import { Badge } from "@/components/ui/badge"

@@ -10,7 +10,7 @@ import {
   PhotoIcon,
   PlayCircleIcon,
   XMarkIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { AuthenticatedImageThumbnail } from "@/components/chat/AuthenticatedImageThumbnail"
 import { Button } from "@/components/ui/button"
@@ -112,7 +112,7 @@ function useAuthenticatedMedia(source: string | null) {
 function AuthenticatedVideoThumbnail({ item }: { item: GalleryItem }) {
   const media = useAuthenticatedMedia(item.mediaUrl)
   return (
-    <span className="relative block aspect-square overflow-hidden rounded-xl bg-slate-950">
+    <span className="relative block aspect-square overflow-hidden rounded-xl bg-stone-950">
       {media?.url ? <video src={media.url} muted preload="metadata" className="h-full w-full object-cover" /> : null}
       <span className="absolute inset-0 flex items-center justify-center bg-black/20">
         {media?.loading ? <ArrowPathIcon className="h-6 w-6 animate-spin text-white" /> : <PlayCircleIcon className="h-10 w-10 text-white drop-shadow" />}
@@ -243,7 +243,7 @@ export function ConversationGalleryPanel({
             {items.map((item) => {
               const kind = mediaKind(item)
               return (
-                <button key={item.id} type="button" onClick={() => setSelected(item)} className="group min-w-0 rounded-xl border border-border bg-background p-1.5 text-left shadow-sm transition hover:border-blue-400 hover:shadow-md">
+                <button key={item.id} type="button" onClick={() => setSelected(item)} className="group min-w-0 rounded-xl border border-border bg-background p-1.5 text-left shadow-sm transition hover:border-brand-accent hover:shadow-md">
                   {kind === "image" ? (
                     <AuthenticatedImageThumbnail src={item.mediaUrl} alt={item.fileName || "Imagen del chat"} className="aspect-square rounded-lg" />
                   ) : kind === "video" ? (

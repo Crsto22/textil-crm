@@ -14,7 +14,7 @@ import {
   PlayIcon,
   UserIcon,
   XMarkIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { authFetch } from "@/lib/auth/auth-fetch"
 import { cn } from "@/lib/utils"
@@ -89,7 +89,7 @@ function MessageStatusChecks({ status }: { status?: string }) {
   const normalized = status?.toLowerCase()
   if (normalized === "accepted" || normalized === "failed" || normalized === "deleted") return null
   if (normalized === "read") {
-    return <span className="relative inline-flex w-4 text-sky-500"><CheckIcon className="h-3 w-3" /><CheckIcon className="-ml-1.5 h-3 w-3" /></span>
+    return <span className="relative inline-flex w-4 text-brand-ink"><CheckIcon className="h-3 w-3" /><CheckIcon className="-ml-1.5 h-3 w-3" /></span>
   }
   if (normalized === "delivered") {
     return <span className="relative inline-flex w-4"><CheckIcon className="whatsapp-outgoing-check h-3 w-3" /><CheckIcon className="whatsapp-outgoing-check -ml-1.5 h-3 w-3" /></span>
@@ -291,11 +291,11 @@ export function WarehouseMessageBubble({ message }: { message: WarehouseChatMess
       <p className={cn("mt-1 flex items-center justify-end gap-1 px-1 text-[10px]", outgoing ? "whatsapp-outgoing-meta" : "text-muted-foreground")}>{chatTime(message.createdAt)} {outgoing && <MessageStatusChecks status={message.status} />}</p>
     </div>
     {imagePreviewOpen && media.url && typeof document !== "undefined" ? createPortal(
-      <div className="fixed inset-0 z-[300] flex flex-col bg-[#f7f5f2] text-slate-900 dark:bg-black dark:text-white" role="dialog" aria-modal="true" aria-label={filename}>
-        <header className="flex h-14 shrink-0 items-center gap-3 border-b border-slate-200/80 px-4 dark:border-white/10">
-          <button type="button" onClick={() => setImagePreviewOpen(false)} className="flex h-10 w-10 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-black/5 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white" aria-label="Cerrar imagen"><XMarkIcon className="h-6 w-6" /></button>
+      <div className="fixed inset-0 z-[300] flex flex-col bg-[#f7f5f2] text-stone-900 dark:bg-black dark:text-white" role="dialog" aria-modal="true" aria-label={filename}>
+        <header className="flex h-14 shrink-0 items-center gap-3 border-b border-stone-200/80 px-4 dark:border-white/10">
+          <button type="button" onClick={() => setImagePreviewOpen(false)} className="flex h-10 w-10 items-center justify-center rounded-full text-stone-600 transition-colors hover:bg-black/5 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-white/10 dark:hover:text-white" aria-label="Cerrar imagen"><XMarkIcon className="h-6 w-6" /></button>
           <p className="min-w-0 flex-1 truncate text-center text-sm font-semibold">{filename}</p>
-          <a href={media.url} download={filename} className="flex h-10 w-10 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-black/5 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white" aria-label={`Descargar ${filename}`}><ArrowDownTrayIcon className="h-5 w-5" /></a>
+          <a href={media.url} download={filename} className="flex h-10 w-10 items-center justify-center rounded-full text-stone-600 transition-colors hover:bg-black/5 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-white/10 dark:hover:text-white" aria-label={`Descargar ${filename}`}><ArrowDownTrayIcon className="h-5 w-5" /></a>
         </header>
         <div role="img" aria-label={filename} className="min-h-0 flex-1 bg-contain bg-center bg-no-repeat" style={{ backgroundImage: `url("${media.url}")` }} />
       </div>,

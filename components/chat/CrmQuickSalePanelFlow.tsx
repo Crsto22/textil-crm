@@ -18,7 +18,7 @@ import {
   TagIcon,
   TrashIcon,
   XMarkIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
@@ -269,7 +269,7 @@ function normalizeHexColor(value: string | null | undefined) {
   const trimmed = String(value ?? "").trim()
   if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return trimmed
   if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(trimmed)) return `#${trimmed}`
-  return "#94a3b8"
+  return "#a8a29e"
 }
 
 function isActive(value: string | null | undefined) {
@@ -680,10 +680,10 @@ export function CrmQuickSalePanelFlow({
     <section className="contents">
       <div className="flex min-h-0 flex-1 flex-col">
         {activePaymentRequest && Number.isFinite(activePaymentRequest.expectedAmount) && activePaymentRequest.expectedAmount > 0 ? (
-          <div className="mb-2 rounded-xl border border-blue-200 px-3 py-2 text-[11px] text-slate-700 dark:border-blue-500/30 dark:text-slate-200">
+          <div className="mb-2 rounded-xl border border-brand-line px-3 py-2 text-[11px] text-stone-700 dark:border-brand-accent/30 dark:text-stone-200">
             <p className="font-bold">Pago pendiente de validación</p>
             <p>{paymentRequestLabel(activePaymentRequest.status)} Â· {money(Number(activePaymentRequest.expectedAmount))}</p>
-            {activePaymentRequest.detectedProvider ? <p className="text-slate-400">Medio detectado: {activePaymentRequest.detectedProvider}</p> : null}
+            {activePaymentRequest.detectedProvider ? <p className="text-stone-400">Medio detectado: {activePaymentRequest.detectedProvider}</p> : null}
           </div>
         ) : null}
         {step === "payment" ? (
@@ -822,15 +822,15 @@ export function CrmQuickSalePanelFlow({
 
       <Dialog open={backupPhoneModalOpen} onOpenChange={setBackupPhoneModalOpen}>
         <DialogContent className="w-[calc(100vw-2rem)] max-w-sm rounded-2xl p-0">
-          <DialogHeader className="border-b border-slate-100 px-4 pb-3 pt-4 text-left dark:border-slate-700/60">
-            <DialogTitle className="text-sm font-bold text-slate-900 dark:text-slate-100">Enlazar cliente</DialogTitle>
-            <DialogDescription className="text-xs text-slate-500 dark:text-slate-400">
+          <DialogHeader className="border-b border-stone-100 px-4 pb-3 pt-4 text-left dark:border-stone-700/60">
+            <DialogTitle className="text-sm font-bold text-stone-900 dark:text-stone-100">Enlazar cliente</DialogTitle>
+            <DialogDescription className="text-xs text-stone-500 dark:text-stone-400">
               Agrega un numero de celular para crear o enlazar el cliente antes de registrar la venta.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 px-4 py-4">
             <div className="space-y-2">
-              <label htmlFor="crm-quick-sale-backup-phone" className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+              <label htmlFor="crm-quick-sale-backup-phone" className="text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                 Celular
               </label>
               <input
@@ -840,11 +840,11 @@ export function CrmQuickSalePanelFlow({
                 placeholder="Ej. 932889985"
                 inputMode="numeric"
                 autoComplete="tel"
-                className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-950"
+                className="h-10 w-full rounded-xl border border-stone-200 bg-white px-3 text-sm font-semibold outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 dark:border-stone-700 dark:bg-stone-950"
               />
             </div>
             <div className="space-y-2">
-              <label htmlFor="crm-quick-sale-backup-name" className="text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+              <label htmlFor="crm-quick-sale-backup-name" className="text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                 Nombre del cliente <span className="font-medium normal-case tracking-normal">(opcional)</span>
               </label>
               <input
@@ -854,14 +854,14 @@ export function CrmQuickSalePanelFlow({
                 placeholder="Ej. Maria Lopez"
                 autoComplete="name"
                 maxLength={150}
-                className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-950"
+                className="h-10 w-full rounded-xl border border-stone-200 bg-white px-3 text-sm font-semibold outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 dark:border-stone-700 dark:bg-stone-950"
               />
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-stone-400">
               Primero se buscara el celular en el CRM. Si no existe, se creara como {backupName.trim() || `CLIENTE ${normalizePeruvianMobile(backupPhone) || "..."}`}.
             </p>
           </div>
-          <DialogFooter className="gap-2 border-t border-slate-100 px-4 py-3 dark:border-slate-700/60">
+          <DialogFooter className="gap-2 border-t border-stone-100 px-4 py-3 dark:border-stone-700/60">
             <Button type="button" variant="outline" className="h-9 rounded-xl text-xs" disabled={submitting} onClick={() => setBackupPhoneModalOpen(false)}>
               Cancelar
             </Button>
@@ -961,8 +961,8 @@ function CartStep({
     <div className="flex min-h-0 flex-1 flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Carrito</p>
-          <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">{totalItems} item(s)</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400">Carrito</p>
+          <p className="text-xs font-semibold text-stone-700 dark:text-stone-200">{totalItems} item(s)</p>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
           <Button
@@ -988,35 +988,35 @@ function CartStep({
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto rounded-2xl border border-dashed border-slate-200 bg-transparent p-2 dark:border-slate-700/70">
+      <div className="min-h-0 flex-1 overflow-y-auto rounded-2xl border border-dashed border-stone-200 bg-transparent p-2 dark:border-stone-700/70">
         {cart.length === 0 ? (
-          <div className="flex h-full min-h-[96px] flex-col items-center justify-center text-center text-xs text-slate-400">
+          <div className="flex h-full min-h-[96px] flex-col items-center justify-center text-center text-xs text-stone-400">
             <ShoppingBagIcon className="mb-2 h-8 w-8 opacity-40" />
             Agrega productos para vender desde WhatsApp.
           </div>
         ) : (
           <div className="space-y-2">
             <div className="flex justify-end">
-              <button type="button" onClick={onClear} className="text-[11px] font-semibold text-slate-400 hover:text-rose-500">
+              <button type="button" onClick={onClear} className="text-[11px] font-semibold text-stone-400 hover:text-rose-500">
                 Vaciar carrito
               </button>
             </div>
             {cart.map((item) => (
-              <div key={item.idProductoVariante} className="rounded-xl border border-slate-100 bg-white p-2 dark:border-slate-700/60 dark:bg-slate-950/40">
+              <div key={item.idProductoVariante} className="rounded-xl border border-stone-100 bg-white p-2 dark:border-stone-700/60 dark:bg-stone-950/40">
                 <div className="flex gap-2">
-                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800">
+                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-stone-100 dark:bg-stone-800">
                     {item.imageUrl ? (
                       <Image src={item.imageUrl} alt={item.nombre} fill unoptimized sizes="48px" className="object-cover" />
                     ) : (
-                      <PhotoIcon className="m-3 h-6 w-6 text-slate-400" />
+                      <PhotoIcon className="m-3 h-6 w-6 text-stone-400" />
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-bold text-slate-900 dark:text-slate-100">{item.nombre}</p>
-                    <p className="truncate text-[10px] text-slate-500">{item.color} Â· {item.talla}</p>
+                    <p className="truncate text-xs font-bold text-stone-900 dark:text-stone-100">{item.nombre}</p>
+                    <p className="truncate text-[10px] text-stone-500">{item.color} Â· {item.talla}</p>
                     {editingPriceId === item.idProductoVariante ? (
                       <div className="mt-1 flex items-center gap-1">
-                        <span className="text-[10px] text-slate-400">S/</span>
+                        <span className="text-[10px] text-stone-400">S/</span>
                         <input
                           autoFocus
                           type="number"
@@ -1029,7 +1029,7 @@ function CartStep({
                             if (event.key === "Escape") cancelEditingPrice()
                           }}
                           onBlur={() => confirmEditingPrice(item.idProductoVariante)}
-                          className="h-7 w-20 rounded-md border border-blue-400 bg-white px-1.5 text-xs font-bold tabular-nums text-slate-800 outline-none focus:ring-1 focus:ring-blue-500 dark:border-blue-500 dark:bg-slate-900 dark:text-slate-100"
+                          className="h-7 w-20 rounded-md border border-brand-accent bg-white px-1.5 text-xs font-bold tabular-nums text-stone-800 outline-none focus:ring-1 focus:ring-brand-accent dark:border-brand-accent dark:bg-stone-900 dark:text-stone-100"
                         />
                         <button
                           type="button"
@@ -1042,7 +1042,7 @@ function CartStep({
                         <button
                           type="button"
                           onMouseDown={(event) => { event.preventDefault(); cancelEditingPrice() }}
-                          className="flex items-center justify-center rounded-md p-0.5 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700"
+                          className="flex items-center justify-center rounded-md p-0.5 text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-700"
                           aria-label="Cancelar edicion de precio"
                         >
                           <XMarkIcon className="h-3.5 w-3.5" />
@@ -1050,7 +1050,7 @@ function CartStep({
                       </div>
                     ) : (
                       <div className="mt-1 flex items-center gap-2">
-                        <span className="text-xs font-bold tabular-nums text-slate-700 dark:text-slate-200">
+                        <span className="text-xs font-bold tabular-nums text-stone-700 dark:text-stone-200">
                           {money(item.precio)}
                         </span>
                         <PriceSelectorDropdown
@@ -1064,10 +1064,10 @@ function CartStep({
                     )}
                   </div>
                   <div className="flex shrink-0 flex-col items-end justify-between">
-                    <button type="button" onClick={() => onRemove(item.idProductoVariante)} className="text-slate-400 hover:text-rose-500">
+                    <button type="button" onClick={() => onRemove(item.idProductoVariante)} className="text-stone-400 hover:text-rose-500">
                       <TrashIcon className="h-4 w-4" />
                     </button>
-                    <div className="flex items-center rounded-lg bg-slate-100 p-0.5 dark:bg-slate-800">
+                    <div className="flex items-center rounded-lg bg-stone-100 p-0.5 dark:bg-stone-800">
                       <button type="button" onClick={() => onUpdateQty(item.idProductoVariante, -1)} className="flex h-6 w-6 items-center justify-center">
                         <MinusIcon className="h-3 w-3" />
                       </button>
@@ -1085,10 +1085,10 @@ function CartStep({
       </div>
 
       {discountOpen ? (
-        <div className="rounded-2xl border border-slate-100 bg-white p-2.5 dark:border-slate-700/60 dark:bg-slate-950/30">
+        <div className="rounded-2xl border border-stone-100 bg-white p-2.5 dark:border-stone-700/60 dark:bg-stone-950/30">
           <div className="mb-2 flex items-center justify-between">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Descuento</p>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400">Descuento</p>
               {hasDiscount ? (
                 <p className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-300">
                   Aplicado: -{money(discountAmount)}
@@ -1098,20 +1098,20 @@ function CartStep({
             <button
               type="button"
               onClick={() => setDiscountOpen(false)}
-              className="flex h-7 w-7 items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
+              className="flex h-7 w-7 items-center justify-center rounded-full text-stone-400 hover:bg-stone-100 hover:text-stone-700 dark:hover:bg-stone-800"
               aria-label="Cerrar descuento"
             >
               <XMarkIcon className="h-4 w-4" />
             </button>
           </div>
           <div className="grid grid-cols-[auto_1fr] gap-2">
-            <div className="flex rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
+            <div className="flex rounded-xl bg-stone-100 p-1 dark:bg-stone-800">
               {(["none", "percent", "amount"] as DiscountMode[]).map((mode) => (
                 <button
                   key={mode}
                   type="button"
                   onClick={() => setDiscountMode(mode)}
-                  className={`h-8 rounded-lg px-2 text-xs font-bold ${discountMode === mode ? "bg-white text-blue-600 shadow-sm dark:bg-slate-950" : "text-slate-500"}`}
+                  className={`h-8 rounded-lg px-2 text-xs font-bold ${discountMode === mode ? "bg-white text-brand-ink shadow-sm dark:bg-stone-950" : "text-stone-500"}`}
                 >
                   {mode === "none" ? "0" : mode === "percent" ? "%" : "S/"}
                 </button>
@@ -1122,7 +1122,7 @@ function CartStep({
               value={discountValue}
               onChange={(event) => setDiscountValue(event.target.value)}
               placeholder="0.00"
-              className="h-10 rounded-xl border border-slate-200 px-3 text-sm font-semibold outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 disabled:bg-slate-50 dark:border-slate-700 dark:bg-slate-950 dark:disabled:bg-slate-900"
+              className="h-10 rounded-xl border border-stone-200 px-3 text-sm font-semibold outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 disabled:bg-stone-50 dark:border-stone-700 dark:bg-stone-950 dark:disabled:bg-stone-900"
             />
           </div>
         </div>
@@ -1172,12 +1172,12 @@ function PaymentStep({
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto">
       <div className="flex items-center gap-2">
-        <button type="button" onClick={onBack} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
+        <button type="button" onClick={onBack} className="flex h-8 w-8 items-center justify-center rounded-full hover:bg-stone-100 dark:hover:bg-stone-800">
           <ArrowLeftIcon className="h-4 w-4" />
         </button>
         <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Pago</p>
-          <p className="truncate text-xs font-semibold text-slate-700 dark:text-slate-200">{selectedComprobante ? `${selectedComprobante.tipoComprobante} ${selectedComprobante.serie}` : "Sin comprobante"}</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400">Pago</p>
+          <p className="truncate text-xs font-semibold text-stone-700 dark:text-stone-200">{selectedComprobante ? `${selectedComprobante.tipoComprobante} ${selectedComprobante.serie}` : "Sin comprobante"}</p>
         </div>
       </div>
 
@@ -1190,10 +1190,10 @@ function PaymentStep({
               key={method.idMetodoPago}
               type="button"
               onClick={() => setSelectedMethodId(method.idMetodoPago)}
-              className={`min-w-0 rounded-2xl border p-1.5 text-center transition ${selected ? "border-blue-500 bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300" : "border-slate-200 bg-white text-slate-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300"}`}
+              className={`min-w-0 rounded-2xl border p-1.5 text-center transition ${selected ? "border-brand-accent bg-brand-surface text-brand-ink dark:bg-brand/10 dark:text-brand-ink" : "border-stone-200 bg-white text-stone-600 dark:border-stone-700 dark:bg-stone-950 dark:text-stone-300"}`}
             >
               <span className="flex min-w-0 flex-col items-center gap-1">
-                <span className="relative flex h-7 w-7 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800">
+                <span className="relative flex h-7 w-7 items-center justify-center rounded-xl bg-stone-100 dark:bg-stone-800">
                   {asset.src ? <Image src={asset.src} alt={method.nombre} width={20} height={20} className="object-contain" /> : asset.icon}
                 </span>
                 <span className="max-w-full truncate text-[10px] font-bold leading-tight">{method.nombre}</span>
@@ -1204,12 +1204,12 @@ function PaymentStep({
       </div>
 
       {selectedMethod?.requiereCodigoOperacion || selectedMethod?.requiereFechaPago || selectedMethod?.requiereHoraPago ? (
-        <div className="space-y-3 rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-950">
+        <div className="space-y-3 rounded-2xl border border-stone-200 bg-white p-3 dark:border-stone-700 dark:bg-stone-950">
           {selectedMethod?.requiereCodigoOperacion ? (
             <label className="block space-y-1.5">
-              <span className="flex items-center gap-2 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              <span className="flex items-center gap-2 text-[11px] font-semibold text-stone-600 dark:text-stone-300">
                 Código de operación
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[8px] font-bold uppercase text-slate-500 dark:bg-slate-800">Obligatorio</span>
+                <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[8px] font-bold uppercase text-stone-500 dark:bg-stone-800">Obligatorio</span>
               </span>
               <input
                 value={operationCode}
@@ -1217,33 +1217,33 @@ function PaymentStep({
                 placeholder="Ingresa el código"
                 inputMode="numeric"
                 autoComplete="off"
-                className="h-11 w-full rounded-xl border border-slate-200 px-3 text-base outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-950 sm:h-9 sm:text-xs"
+                className="h-11 w-full rounded-xl border border-stone-200 px-3 text-base outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 dark:border-stone-700 dark:bg-stone-950 sm:h-9 sm:text-xs"
               />
             </label>
           ) : null}
           {selectedMethod?.requiereFechaPago || selectedMethod?.requiereHoraPago ? (
             <div className="space-y-1.5">
-              <p className="flex items-center gap-2 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+              <p className="flex items-center gap-2 text-[11px] font-semibold text-stone-600 dark:text-stone-300">
                 Fecha y hora del pago de la operación
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[8px] font-bold uppercase text-slate-500 dark:bg-slate-800">Obligatorio</span>
+                <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[8px] font-bold uppercase text-stone-500 dark:bg-stone-800">Obligatorio</span>
               </p>
               <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)_auto] gap-2">
                 {selectedMethod?.requiereFechaPago ? (
                   <label className="min-w-0 space-y-1">
-                    <span className="block text-[10px] font-medium text-slate-500">Fecha</span>
-                    <input type="date" value={paymentDate} onChange={(event) => setPaymentDate(event.target.value)} className="h-11 w-full min-w-0 rounded-xl border border-slate-200 px-2 text-sm dark:border-slate-700 dark:bg-slate-950 sm:h-9 sm:text-[11px]" />
+                    <span className="block text-[10px] font-medium text-stone-500">Fecha</span>
+                    <input type="date" value={paymentDate} onChange={(event) => setPaymentDate(event.target.value)} className="h-11 w-full min-w-0 rounded-xl border border-stone-200 px-2 text-sm dark:border-stone-700 dark:bg-stone-950 sm:h-9 sm:text-[11px]" />
                   </label>
                 ) : null}
                 {selectedMethod?.requiereHoraPago ? (
                   <label className="min-w-0 space-y-1">
-                    <span className="block text-[10px] font-medium text-slate-500">Hora</span>
-                    <input type="time" value={paymentTime} onChange={(event) => setPaymentTime(event.target.value)} className="h-11 w-full min-w-0 rounded-xl border border-slate-200 px-2 text-sm dark:border-slate-700 dark:bg-slate-950 sm:h-9 sm:text-[11px]" />
+                    <span className="block text-[10px] font-medium text-stone-500">Hora</span>
+                    <input type="time" value={paymentTime} onChange={(event) => setPaymentTime(event.target.value)} className="h-11 w-full min-w-0 rounded-xl border border-stone-200 px-2 text-sm dark:border-stone-700 dark:bg-stone-950 sm:h-9 sm:text-[11px]" />
                   </label>
                 ) : null}
                 {selectedMethod?.requiereHoraPago ? (
                   <div className="space-y-1">
                     <span className="block text-[10px] font-medium text-transparent" aria-hidden="true">Periodo</span>
-                    <span className="flex h-11 min-w-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-2 text-xs font-bold text-slate-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 sm:h-9">
+                    <span className="flex h-11 min-w-11 items-center justify-center rounded-xl border border-stone-200 bg-stone-50 px-2 text-xs font-bold text-stone-600 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-300 sm:h-9">
                       {paymentTime && Number(paymentTime.slice(0, 2)) >= 12 ? "PM" : "AM"}
                     </span>
                   </div>
@@ -1254,10 +1254,10 @@ function PaymentStep({
         </div>
       ) : null}
 
-      <div className="mt-auto rounded-2xl border border-slate-100 bg-slate-50 p-3 dark:border-slate-700/60 dark:bg-slate-900/40">
+      <div className="mt-auto rounded-2xl border border-stone-100 bg-stone-50 p-3 dark:border-stone-700/60 dark:bg-stone-900/40">
         <div className="flex items-end justify-between">
-          <span className="text-sm font-bold text-slate-700 dark:text-slate-200">Total a pagar</span>
-          <span className="text-2xl font-extrabold text-slate-900 dark:text-slate-100">{money(total)}</span>
+          <span className="text-sm font-bold text-stone-700 dark:text-stone-200">Total a pagar</span>
+          <span className="text-2xl font-extrabold text-stone-900 dark:text-stone-100">{money(total)}</span>
         </div>
       </div>
       <Button className="h-11 rounded-[24px] text-xs font-bold" disabled={submitting} onClick={onSubmit}>
@@ -1297,28 +1297,28 @@ function ProductDrawer({
   const products = (catalog?.content ?? []).filter(isProductoResumen)
 
   return (
-    <div className="absolute inset-0 z-30 flex flex-col bg-white shadow-2xl animate-in slide-in-from-bottom duration-300 dark:bg-slate-900">
-      <div className="flex shrink-0 items-center gap-2 border-b border-slate-100 px-3 py-3 dark:border-slate-700/60">
+    <div className="absolute inset-0 z-30 flex flex-col bg-white shadow-2xl animate-in slide-in-from-bottom duration-300 dark:bg-stone-900">
+      <div className="flex shrink-0 items-center gap-2 border-b border-stone-100 px-3 py-3 dark:border-stone-700/60">
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-slate-200 px-2.5 text-[11px] font-bold text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-stone-200 px-2.5 text-[11px] font-bold text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-stone-100"
         >
           <ArrowLeftIcon className="h-3.5 w-3.5" />
           Carrito
         </button>
 
         <div className="relative min-w-0 flex-1">
-          <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Buscar producto, SKU o color..."
-            className="h-9 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-xs outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-950"
+            className="h-9 w-full rounded-xl border border-stone-200 bg-white pl-9 pr-3 text-xs outline-none focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 dark:border-stone-700 dark:bg-stone-950"
           />
         </div>
         <div className="flex shrink-0 gap-1.5">
-          <button type="button" title="Ofertas" aria-label="Filtrar ofertas" onClick={() => setOnlyOffers(!onlyOffers)} className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border text-[11px] font-bold ${onlyOffers ? "border-emerald-400 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10" : "border-slate-200 text-slate-500 dark:border-slate-700"}`}>
+          <button type="button" title="Ofertas" aria-label="Filtrar ofertas" onClick={() => setOnlyOffers(!onlyOffers)} className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border text-[11px] font-bold ${onlyOffers ? "border-emerald-400 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10" : "border-stone-200 text-stone-500 dark:border-stone-700"}`}>
             <TagIcon className="h-3.5 w-3.5" />
           </button>
         </div>
@@ -1326,9 +1326,9 @@ function ProductDrawer({
 
       <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-2">
         {!selectedSucursalId ? (
-          <div className="flex h-full items-center justify-center text-center text-xs text-slate-400">Selecciona sucursal.</div>
+          <div className="flex h-full items-center justify-center text-center text-xs text-stone-400">Selecciona sucursal.</div>
         ) : loading ? (
-          <div className="flex h-full items-center justify-center gap-2 text-xs text-slate-400">
+          <div className="flex h-full items-center justify-center gap-2 text-xs text-stone-400">
             <ArrowPathIcon className="h-4 w-4 animate-spin" />
             Cargando productos...
           </div>
@@ -1355,23 +1355,23 @@ function ProductDrawer({
                   key={product.idProducto}
                   type="button"
                   onClick={() => onAdd(product)}
-                  className="overflow-hidden rounded-xl border border-slate-100 bg-white text-left shadow-sm transition hover:border-blue-200 dark:border-slate-700 dark:bg-slate-950"
+                  className="overflow-hidden rounded-xl border border-stone-100 bg-white text-left shadow-sm transition hover:border-brand-line dark:border-stone-700 dark:bg-stone-950"
                 >
-                  <div className="relative aspect-[4/3] bg-slate-100 dark:bg-slate-800">
-                    {inCartQty > 0 ? <span className="absolute right-1.5 top-1.5 z-10 rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] font-bold text-white">{inCartQty}</span> : null}
-                    {imageUrl ? <Image src={imageUrl} alt={product.nombre || "Producto"} fill unoptimized sizes="160px" className="object-cover" /> : <PhotoIcon className="m-auto h-full w-8 text-slate-400" />}
+                  <div className="relative aspect-[4/3] bg-stone-100 dark:bg-stone-800">
+                    {inCartQty > 0 ? <span className="absolute right-1.5 top-1.5 z-10 rounded-full bg-brand px-1.5 py-0.5 text-[10px] font-bold text-white">{inCartQty}</span> : null}
+                    {imageUrl ? <Image src={imageUrl} alt={product.nombre || "Producto"} fill unoptimized sizes="160px" className="object-cover" /> : <PhotoIcon className="m-auto h-full w-8 text-stone-400" />}
                     {stock <= 0 ? <div className="absolute inset-x-0 bottom-0 bg-rose-600/90 py-0.5 text-center text-[10px] font-bold text-white">Agotado</div> : null}
                   </div>
                   <div className="space-y-1.5 p-2">
-                    <p className="line-clamp-2 min-h-8 text-[11px] font-bold text-slate-900 dark:text-slate-100">{product.nombre || "Producto"}</p>
-                    <p className="truncate text-[9px] font-semibold uppercase tracking-wide text-slate-400">{product.nombreCategoria || "Sin categoria"}</p>
+                    <p className="line-clamp-2 min-h-8 text-[11px] font-bold text-stone-900 dark:text-stone-100">{product.nombre || "Producto"}</p>
+                    <p className="truncate text-[9px] font-semibold uppercase tracking-wide text-stone-400">{product.nombreCategoria || "Sin categoria"}</p>
                     <div className="flex flex-wrap gap-1">
-                      <span className="rounded bg-slate-100 px-1 py-0.5 text-[9px] font-semibold text-slate-600 dark:bg-slate-800">{colorCount} color(es)</span>
-                      <span className="rounded bg-slate-100 px-1 py-0.5 text-[9px] font-semibold text-slate-600 dark:bg-slate-800">{tallaCount} talla(s)</span>
+                      <span className="rounded bg-stone-100 px-1 py-0.5 text-[9px] font-semibold text-stone-600 dark:bg-stone-800">{colorCount} color(es)</span>
+                      <span className="rounded bg-stone-100 px-1 py-0.5 text-[9px] font-semibold text-stone-600 dark:bg-stone-800">{tallaCount} talla(s)</span>
                     </div>
                     <div className="flex items-center justify-between gap-1">
-                      <span className="truncate text-[9px] text-slate-400">Stock {stock}</span>
-                      <span className="text-[11px] font-extrabold text-blue-600 dark:text-blue-400">{getPriceRange(product)}</span>
+                      <span className="truncate text-[9px] text-stone-400">Stock {stock}</span>
+                      <span className="text-[11px] font-extrabold text-brand-ink dark:text-brand-ink">{getPriceRange(product)}</span>
                     </div>
                   </div>
                 </button>
@@ -1379,12 +1379,12 @@ function ProductDrawer({
             })}
           </div>
         ) : (
-          <div className="flex h-full items-center justify-center text-center text-xs text-slate-400">Sin productos.</div>
+          <div className="flex h-full items-center justify-center text-center text-xs text-stone-400">Sin productos.</div>
         )}
       </div>
 
-      <div className="shrink-0 border-t border-slate-100 p-3 dark:border-slate-700/60">
-        <div className="mb-2 flex items-center justify-between text-[11px] text-slate-500">
+      <div className="shrink-0 border-t border-stone-100 p-3 dark:border-stone-700/60">
+        <div className="mb-2 flex items-center justify-between text-[11px] text-stone-500">
           <Button variant="outline" className="h-8 text-xs" disabled={page <= 0 || loading} onClick={() => setPage((value) => Math.max(0, value - 1))}>
             Ant.
           </Button>
@@ -1576,16 +1576,16 @@ function ProductSelectionModal({
 
   const selectorContent = (
     <>
-        <button type="button" onClick={onClose} className="absolute right-3 top-3 z-30 flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-500 shadow-sm backdrop-blur hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200" aria-label="Cerrar">
+        <button type="button" onClick={onClose} className="absolute right-3 top-3 z-30 flex h-8 w-8 items-center justify-center rounded-full border border-stone-200 bg-white/90 text-stone-500 shadow-sm backdrop-blur hover:bg-stone-50 dark:border-stone-700 dark:bg-stone-900/90 dark:text-stone-200" aria-label="Cerrar">
           <XMarkIcon className="h-4 w-4" />
         </button>
         <div className="grid h-full min-w-0 grid-rows-[42%_minmax(0,1fr)] overflow-hidden sm:grid-cols-[52%_minmax(430px,1fr)] sm:grid-rows-1">
-          <div className="relative min-h-0 bg-slate-100 dark:bg-slate-800">
+          <div className="relative min-h-0 bg-stone-100 dark:bg-stone-800">
             {galleryImages[0] ? (
               <Image src={galleryImages[0]} alt={product.nombre} fill unoptimized sizes="520px" className="object-cover" />
             ) : (
               <div className="flex h-full items-center justify-center">
-                <PhotoIcon className="h-12 w-12 text-slate-400" />
+                <PhotoIcon className="h-12 w-12 text-stone-400" />
               </div>
             )}
             {galleryImages.length > 1 ? (
@@ -1599,17 +1599,17 @@ function ProductSelectionModal({
           <div className="flex min-h-0 min-w-0 flex-col">
             <div className="min-h-0 min-w-0 flex-1 overflow-y-auto px-4 pb-4 pt-5 sm:px-5">
               <div className="flex flex-wrap gap-1.5">
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-slate-500 dark:bg-slate-800 dark:text-slate-300">{product.nombreCategoria || "Producto"}</span>
-                <span className="rounded-full border border-slate-200 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-slate-500 dark:border-slate-700 dark:text-slate-300">{product.estado || "ACTIVO"}</span>
+                <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-stone-500 dark:bg-stone-800 dark:text-stone-300">{product.nombreCategoria || "Producto"}</span>
+                <span className="rounded-full border border-stone-200 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-stone-500 dark:border-stone-700 dark:text-stone-300">{product.estado || "ACTIVO"}</span>
               </div>
-              <h3 className="mt-1 text-2xl font-extrabold leading-tight text-slate-900 dark:text-slate-100">{product.nombre}</h3>
-              <p className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
-                SKU: <span className="text-blue-500">{selectedVariant?.sku || product.sku || "SIN SKU"}</span>
+              <h3 className="mt-1 text-2xl font-extrabold leading-tight text-stone-900 dark:text-stone-100">{product.nombre}</h3>
+              <p className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-stone-400">
+                SKU: <span className="text-brand-ink">{selectedVariant?.sku || product.sku || "SIN SKU"}</span>
               </p>
-              <p className="mt-1 text-2xl font-extrabold text-blue-600 dark:text-blue-400">{money(selectedPrice?.value || 0)}</p>
-              <p className="text-[11px] font-medium text-slate-400">{priceDescription}</p>
+              <p className="mt-1 text-2xl font-extrabold text-brand-ink dark:text-brand-ink">{money(selectedPrice?.value || 0)}</p>
+              <p className="text-[11px] font-medium text-stone-400">{priceDescription}</p>
             {loading ? (
-              <div className="mt-8 flex items-center justify-center gap-2 text-xs text-slate-400">
+              <div className="mt-8 flex items-center justify-center gap-2 text-xs text-stone-400">
                 <ArrowPathIcon className="h-4 w-4 animate-spin" />
                 Cargando detalle...
               </div>
@@ -1619,16 +1619,16 @@ function ProductSelectionModal({
               <div className="mt-5 space-y-5">
                 <section>
                   <div className="mb-2 flex items-center justify-between gap-2">
-                    <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
+                    <p className="text-sm font-bold text-stone-700 dark:text-stone-200">
                       Color: <span className="uppercase">{selectedColor?.name || "-"}</span>
                     </p>
-                    <span className="text-[10px] font-semibold text-slate-400">Stock color: {colorStock}</span>
+                    <span className="text-[10px] font-semibold text-stone-400">Stock color: {colorStock}</span>
                   </div>
                   <div className="flex flex-wrap gap-2 pb-2">
                     {colorOptions.map((color) => (
                       <button key={color.id} type="button" onClick={() => setSelectedColorId(color.id)} className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full" title={color.name} aria-label={color.name}>
-                        <span className={`h-8 w-8 rounded-full border shadow-sm transition ${selectedColorId === color.id ? "border-blue-500 ring-2 ring-blue-500 ring-offset-1 dark:ring-offset-slate-900" : "border-white/80 dark:border-slate-700"}`} style={{ backgroundColor: color.hex }} />
-                        <span className="pointer-events-none absolute -top-7 left-1/2 z-20 max-w-24 -translate-x-1/2 truncate rounded bg-slate-900 px-1.5 py-0.5 text-[8px] font-bold uppercase text-white opacity-0 shadow transition group-hover:opacity-100 group-focus-visible:opacity-100">
+                        <span className={`h-8 w-8 rounded-full border shadow-sm transition ${selectedColorId === color.id ? "border-brand-accent ring-2 ring-brand-accent ring-offset-1 dark:ring-offset-stone-900" : "border-white/80 dark:border-stone-700"}`} style={{ backgroundColor: color.hex }} />
+                        <span className="pointer-events-none absolute -top-7 left-1/2 z-20 max-w-24 -translate-x-1/2 truncate rounded bg-stone-900 px-1.5 py-0.5 text-[8px] font-bold uppercase text-white opacity-0 shadow transition group-hover:opacity-100 group-focus-visible:opacity-100">
                           {color.name}
                         </span>
                       </button>
@@ -1641,9 +1641,9 @@ function ProductSelectionModal({
                       const variantStock = getVariantStock(variant, selectedSucursalId)
                       const disabled = !isActive(variant.estado) || variantStock <= 0
                       return (
-                        <button key={variant.idProductoVariante} type="button" disabled={disabled} onClick={() => setSelectedTallaId(variant.tallaId)} className={`min-h-12 rounded-xl border px-2 py-2 text-center text-xs font-bold shadow-sm transition disabled:opacity-40 ${selectedTallaId === variant.tallaId ? "border-blue-500 bg-blue-50 text-blue-700 ring-1 ring-blue-500 dark:bg-blue-500/10 dark:text-blue-300" : "border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-950"}`}>
+                        <button key={variant.idProductoVariante} type="button" disabled={disabled} onClick={() => setSelectedTallaId(variant.tallaId)} className={`min-h-12 rounded-xl border px-2 py-2 text-center text-xs font-bold shadow-sm transition disabled:opacity-40 ${selectedTallaId === variant.tallaId ? "border-brand-accent bg-brand-surface text-brand-ink ring-1 ring-brand-accent dark:bg-brand/10 dark:text-brand-ink" : "border-stone-200 bg-white dark:border-stone-700 dark:bg-stone-950"}`}>
                           <span className="block truncate">{variant.tallaNombre}</span>
-                          <span className="mt-1 block text-[9px] font-semibold text-slate-400">
+                          <span className="mt-1 block text-[9px] font-semibold text-stone-400">
                             <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" /> {variantStock} Disp.
                           </span>
                         </button>
@@ -1653,10 +1653,10 @@ function ProductSelectionModal({
                 </section>
                 {prices.length > 1 ? (
                   <section>
-                  <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-slate-400">Precio</p>
+                  <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-stone-400">Precio</p>
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                     {prices.map((price) => (
-                      <button key={price.type} type="button" onClick={() => setPriceType(price.type)} className={`rounded-xl border px-2 py-2 text-center text-[10px] font-bold ${priceType === price.type ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10" : "border-slate-200 dark:border-slate-700"}`}>
+                      <button key={price.type} type="button" onClick={() => setPriceType(price.type)} className={`rounded-xl border px-2 py-2 text-center text-[10px] font-bold ${priceType === price.type ? "border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10" : "border-stone-200 dark:border-stone-700"}`}>
                         <span className="block truncate">{price.label}</span>
                         <span className="block text-xs">{money(price.value)}</span>
                       </button>
@@ -1667,21 +1667,21 @@ function ProductSelectionModal({
               </div>
             )}
             </div>
-            <div className="shrink-0 border-t border-slate-100 bg-white px-3 py-3 dark:border-slate-700 dark:bg-slate-900 sm:px-4">
-              <p className="mb-2 text-xs font-bold text-slate-600 dark:text-slate-300">Cantidad</p>
+            <div className="shrink-0 border-t border-stone-100 bg-white px-3 py-3 dark:border-stone-700 dark:bg-stone-900 sm:px-4">
+              <p className="mb-2 text-xs font-bold text-stone-600 dark:text-stone-300">Cantidad</p>
               <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-2">
-                <div className="flex h-10 min-w-0 items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-2 dark:border-slate-700 dark:bg-slate-950">
-                  <button type="button" className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 hover:bg-white dark:hover:bg-slate-800" onClick={() => setCantidad((value) => Math.max(1, value - 1))}>
+                <div className="flex h-10 min-w-0 items-center justify-between rounded-xl border border-stone-200 bg-stone-50 px-2 dark:border-stone-700 dark:bg-stone-950">
+                  <button type="button" className="flex h-7 w-7 items-center justify-center rounded-lg text-stone-500 hover:bg-white dark:hover:bg-stone-800" onClick={() => setCantidad((value) => Math.max(1, value - 1))}>
                     <MinusIcon className="h-3.5 w-3.5" />
                   </button>
                   <span className="text-sm font-extrabold">{cantidad}</span>
-                  <button type="button" className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 hover:bg-white dark:hover:bg-slate-800" onClick={() => setCantidad((value) => Math.min(stock, value + 1))}>
+                  <button type="button" className="flex h-7 w-7 items-center justify-center rounded-lg text-stone-500 hover:bg-white dark:hover:bg-stone-800" onClick={() => setCantidad((value) => Math.min(stock, value + 1))}>
                     <PlusIcon className="h-3.5 w-3.5" />
                   </button>
                 </div>
                 <Button
                   type="button"
-                  className="h-10 min-w-0 rounded-[18px] bg-blue-600 px-2 text-[11px] font-bold hover:bg-blue-700 sm:text-xs"
+                  className="h-10 min-w-0 rounded-[18px] bg-brand px-2 text-[11px] font-bold hover:bg-brand sm:text-xs"
                   disabled={!canConfirm}
                   onClick={() => {
                     if (!selectedVariant || !selectedPrice) return
@@ -1713,7 +1713,7 @@ function ProductSelectionModal({
   if (isMobileDrawer) {
     return (
       <Sheet open={Boolean(product)} onOpenChange={(open) => !open && onClose()}>
-        <SheetContent side="bottom" className="h-[94dvh] overflow-hidden rounded-t-3xl border-0 bg-white p-0 shadow-2xl dark:bg-slate-900">
+        <SheetContent side="bottom" className="h-[94dvh] overflow-hidden rounded-t-3xl border-0 bg-white p-0 shadow-2xl dark:bg-stone-900">
           <SheetHeader className="sr-only">
             <SheetTitle>{product.nombre}</SheetTitle>
           </SheetHeader>
@@ -1725,7 +1725,7 @@ function ProductSelectionModal({
 
   return (
     <Dialog open={Boolean(product)} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="h-[84dvh] !w-[min(1080px,calc(100vw-3rem))] !max-w-none overflow-hidden rounded-3xl border-0 bg-white p-0 shadow-2xl dark:bg-slate-900" showCloseButton={false}>
+      <DialogContent className="h-[84dvh] !w-[min(1080px,calc(100vw-3rem))] !max-w-none overflow-hidden rounded-3xl border-0 bg-white p-0 shadow-2xl dark:bg-stone-900" showCloseButton={false}>
         <DialogHeader className="sr-only">
           <DialogTitle>{product.nombre}</DialogTitle>
           <DialogDescription>Selecciona color, talla y cantidad.</DialogDescription>
@@ -1738,7 +1738,7 @@ function ProductSelectionModal({
 
 function Totals({ subtotal, discountAmount, igvAmount, total, showTaxBreakdown }: { subtotal: number; discountAmount: number; igvAmount: number; total: number; showTaxBreakdown: boolean }) {
   return (
-    <div className="shrink-0 space-y-1 rounded-2xl border border-slate-100 bg-white p-2.5 text-xs text-slate-500 dark:border-slate-700/60 dark:bg-slate-950/30">
+    <div className="shrink-0 space-y-1 rounded-2xl border border-stone-100 bg-white p-2.5 text-xs text-stone-500 dark:border-stone-700/60 dark:bg-stone-950/30">
       {showTaxBreakdown ? (
         <>
           <div className="flex justify-between"><span>Subtotal</span><span>{money(subtotal)}</span></div>
@@ -1746,7 +1746,7 @@ function Totals({ subtotal, discountAmount, igvAmount, total, showTaxBreakdown }
         </>
       ) : null}
       {discountAmount > 0 ? <div className="flex justify-between text-emerald-600"><span>Descuento</span><span>-{money(discountAmount)}</span></div> : null}
-      <div className="flex items-end justify-between pt-1 text-slate-900 dark:text-slate-100">
+      <div className="flex items-end justify-between pt-1 text-stone-900 dark:text-stone-100">
         <span className="text-sm font-bold">Total</span>
         <span className="text-[26px] font-extrabold leading-none">{money(total)}</span>
       </div>

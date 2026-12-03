@@ -1,5 +1,5 @@
 import { memo, useMemo } from "react"
-import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline"
+import { ChevronLeftIcon, ChevronRightIcon } from "@/components/icons/heroicons"
 
 interface PaginationResponsiveProps {
   totalElements: number
@@ -80,7 +80,7 @@ function PaginationResponsiveComponent({
                 onClick={() => onPageChange(item)}
                 className={`inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-medium transition-colors ${
                   item === page
-                    ? "bg-blue-600 text-white"
+                    ? "bg-brand text-white"
                     : "text-muted-foreground hover:bg-muted"
                 }`}
               >

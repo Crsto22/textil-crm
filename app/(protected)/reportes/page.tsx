@@ -10,7 +10,7 @@ import {
   PaperAirplaneIcon,
   UserGroupIcon,
   UserPlusIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import {
   Area,
   AreaChart,
@@ -83,7 +83,7 @@ const FILTER_OPTIONS: { key: CrmReportFilter; label: string }[] = [
   { key: "ULT_30_DIAS", label: "Ultimos 30 dias" },
 ]
 
-const CHART_COLORS = ["#2563eb", "#10b981", "#f97316", "#8b5cf6", "#ef4444", "#06b6d4"]
+const CHART_COLORS = ["#E07A5F", "#E9C46A", "#2A9D8F", "#D1495B", "#6D597A", "#F4A261"]
 
 function todayValue() {
   const now = new Date()
@@ -214,13 +214,13 @@ function MetricCard({
   iconColor: string
 }) {
   return (
-    <article className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900/60">
+    <article className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm dark:border-stone-700 dark:bg-stone-900/60">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400 dark:text-slate-500">{title}</p>
-          <p className="mt-3 text-2xl font-bold text-slate-950 dark:text-white">{value.toLocaleString("es-PE")}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-stone-400 dark:text-stone-500">{title}</p>
+          <p className="mt-3 text-2xl font-bold text-stone-950 dark:text-white">{value.toLocaleString("es-PE")}</p>
         </div>
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-stone-100 dark:bg-stone-800">
           <Icon className={`h-5 w-5 ${iconColor}`} />
         </span>
       </div>
@@ -238,10 +238,10 @@ function ChartCard({
   children: React.ReactNode
 }) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900/60 sm:p-5">
+    <section className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm dark:border-stone-700 dark:bg-stone-900/60 sm:p-5">
       <div className="mb-4 space-y-1">
-        <h3 className="text-sm font-semibold text-slate-900 dark:text-white sm:text-lg">{title}</h3>
-        <p className="text-xs text-slate-500 dark:text-slate-400 sm:text-sm">{description}</p>
+        <h3 className="text-sm font-semibold text-stone-900 dark:text-white sm:text-lg">{title}</h3>
+        <p className="text-xs text-stone-500 dark:text-stone-400 sm:text-sm">{description}</p>
       </div>
       {children}
     </section>
@@ -250,13 +250,13 @@ function ChartCard({
 
 function EmptyChart({ message }: { message: string }) {
   return (
-    <div className="flex h-[260px] items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400">
+    <div className="flex h-[260px] items-center justify-center rounded-2xl border border-dashed border-stone-200 bg-stone-50/70 px-6 text-center text-sm text-stone-500 dark:border-stone-700 dark:bg-stone-900/40 dark:text-stone-400">
       {message}
     </div>
   )
 }
 
-function SeriesChart({ data, color = "#2563eb" }: { data: CrmReportSeriesPoint[]; color?: string }) {
+function SeriesChart({ data, color = "#E07A5F" }: { data: CrmReportSeriesPoint[]; color?: string }) {
   if (!data.some((item) => item.valor > 0)) {
     return <EmptyChart message="No hay datos suficientes para construir la tendencia." />
   }
@@ -274,7 +274,7 @@ function SeriesChart({ data, color = "#2563eb" }: { data: CrmReportSeriesPoint[]
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.28)" vertical={false} />
           <XAxis dataKey="etiqueta" tick={{ fontSize: 11 }} tickLine={false} axisLine={false} />
           <YAxis tick={{ fontSize: 11 }} tickLine={false} axisLine={false} allowDecimals={false} />
-          <Tooltip formatter={formatTooltipValue} labelClassName="text-slate-700" />
+          <Tooltip formatter={formatTooltipValue} labelClassName="text-stone-700" />
           <Area
             type="monotone"
             dataKey="valor"
@@ -312,12 +312,12 @@ function DonutChart({ data, emptyMessage }: { data: CrmReportCategoryItem[]; emp
       </div>
       <div className="space-y-2">
         {chartData.map((item, index) => (
-          <div key={item.label} className="flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3 py-2 text-sm dark:bg-slate-800/70">
+          <div key={item.label} className="flex items-center justify-between gap-3 rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-800/70">
             <span className="flex min-w-0 items-center gap-2">
               <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: CHART_COLORS[index % CHART_COLORS.length] }} />
-              <span className="truncate text-slate-600 dark:text-slate-300">{item.label}</span>
+              <span className="truncate text-stone-600 dark:text-stone-300">{item.label}</span>
             </span>
-            <span className="font-semibold text-slate-950 dark:text-white">{item.value.toLocaleString("es-PE")}</span>
+            <span className="font-semibold text-stone-950 dark:text-white">{item.value.toLocaleString("es-PE")}</span>
           </div>
         ))}
       </div>
@@ -355,7 +355,7 @@ function HorizontalBars({
             axisLine={false}
           />
           <Tooltip formatter={formatTooltipValue} />
-          <Bar dataKey={dataKey} fill="#2563eb" radius={[0, 8, 8, 0]} />
+          <Bar dataKey={dataKey} fill="#E07A5F" radius={[0, 8, 8, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -365,15 +365,15 @@ function HorizontalBars({
 function ReportSkeleton() {
   return (
     <div className="space-y-6">
-      <div className="h-24 animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-800" />
+      <div className="h-24 animate-pulse rounded-2xl bg-stone-100 dark:bg-stone-800" />
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {Array.from({ length: 8 }).map((_, index) => (
-          <div key={index} className="h-28 animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-800" />
+          <div key={index} className="h-28 animate-pulse rounded-2xl bg-stone-100 dark:bg-stone-800" />
         ))}
       </div>
       <div className="grid gap-6 xl:grid-cols-2">
         {Array.from({ length: 4 }).map((_, index) => (
-          <div key={index} className="h-80 animate-pulse rounded-2xl bg-slate-100 dark:bg-slate-800" />
+          <div key={index} className="h-80 animate-pulse rounded-2xl bg-stone-100 dark:bg-stone-800" />
         ))}
       </div>
     </div>
@@ -455,8 +455,8 @@ export default function ReportesPage() {
               }}
               className={`rounded-xl px-4 py-2 text-sm font-medium transition-colors ${
                 !useCustomRange && activeFilter === option.key
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                  ? "bg-brand text-white shadow-sm"
+                  : "border border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300"
               }`}
             >
               {option.label}
@@ -465,12 +465,12 @@ export default function ReportesPage() {
         </div>
 
         <div className="grid gap-2 sm:grid-cols-[220px_repeat(2,160px)_auto] sm:items-center">
-            <label className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+            <label className="inline-flex h-11 items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3 text-sm text-stone-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-200">
               <input
                 type="checkbox"
                 checked={useCustomRange}
                 onChange={(event) => setUseCustomRange(event.target.checked)}
-                className="h-4 w-4 rounded border-slate-300"
+                className="h-4 w-4 rounded border-stone-300"
               />
               Usar rango
             </label>
@@ -479,14 +479,14 @@ export default function ReportesPage() {
               value={fechaDesde}
               onChange={(event) => setFechaDesde(event.target.value)}
               disabled={!useCustomRange}
-              className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className="h-11 rounded-xl border border-stone-200 bg-white px-3 text-sm text-stone-700 outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200"
             />
             <input
               type="date"
               value={fechaHasta}
               onChange={(event) => setFechaHasta(event.target.value)}
               disabled={!useCustomRange}
-              className="h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className="h-11 rounded-xl border border-stone-200 bg-white px-3 text-sm text-stone-700 outline-none disabled:cursor-not-allowed disabled:opacity-60 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200"
             />
             <Button variant="outline" className="h-11 rounded-xl" disabled={loading} onClick={() => void loadReports(true)}>
               <ArrowPathIcon className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
@@ -509,13 +509,13 @@ export default function ReportesPage() {
       {data ? (
         <>
           <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-            <MetricCard title="Chats totales" value={data.kpis.chatsTotales} icon={ChatBubbleLeftRightIcon} iconColor="text-blue-600" />
+            <MetricCard title="Chats totales" value={data.kpis.chatsTotales} icon={ChatBubbleLeftRightIcon} iconColor="text-brand-ink" />
             <MetricCard title="Chats resueltos" value={data.kpis.chatsResueltos} icon={CheckCircleIcon} iconColor="text-emerald-600" />
             <MetricCard title="En espera" value={data.kpis.chatsEspera} icon={ClockIcon} iconColor="text-amber-500" />
-            <MetricCard title="Atendidos" value={data.kpis.chatsAtendidos} icon={InboxIcon} iconColor="text-violet-600" />
-            <MetricCard title="Mensajes recibidos" value={data.kpis.mensajesRecibidos} icon={InboxIcon} iconColor="text-cyan-600" />
-            <MetricCard title="Mensajes enviados" value={data.kpis.mensajesEnviados} icon={PaperAirplaneIcon} iconColor="text-sky-600" />
-            <MetricCard title="Clientes vinculados" value={data.kpis.clientesVinculados} icon={UserGroupIcon} iconColor="text-fuchsia-600" />
+            <MetricCard title="Atendidos" value={data.kpis.chatsAtendidos} icon={InboxIcon} iconColor="text-brand-ink" />
+            <MetricCard title="Mensajes recibidos" value={data.kpis.mensajesRecibidos} icon={InboxIcon} iconColor="text-brand-ink" />
+            <MetricCard title="Mensajes enviados" value={data.kpis.mensajesEnviados} icon={PaperAirplaneIcon} iconColor="text-brand-ink" />
+            <MetricCard title="Clientes vinculados" value={data.kpis.clientesVinculados} icon={UserGroupIcon} iconColor="text-brand-ink" />
             <MetricCard title="Clientes nuevos" value={data.kpis.clientesNuevos} icon={UserPlusIcon} iconColor="text-orange-600" />
           </div>
 
@@ -531,11 +531,11 @@ export default function ReportesPage() {
 
           <div className="grid gap-6 xl:grid-cols-2">
             <ChartCard title="Chats resueltos" description="Conversaciones cerradas por hora o fecha.">
-              <SeriesChart data={data.chatsResueltosPorFecha} color="#10b981" />
+              <SeriesChart data={data.chatsResueltosPorFecha} color="#2A9D8F" />
             </ChartCard>
 
             <ChartCard title="Clientes nuevos vinculados" description="Clientes creados y vinculados al CRM WhatsApp.">
-              <SeriesChart data={data.clientesNuevosPorFecha} color="#f97316" />
+              <SeriesChart data={data.clientesNuevosPorFecha} color="#F4A261" />
             </ChartCard>
           </div>
 

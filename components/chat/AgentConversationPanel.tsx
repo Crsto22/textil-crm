@@ -13,7 +13,7 @@ import {
   MapPinIcon,
   ShoppingCartIcon,
   SparklesIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { Button } from "@/components/ui/button"
 import { authFetch } from "@/lib/auth/auth-fetch"
@@ -281,7 +281,7 @@ export function AgentConversationPanel({ conversationId, isAdmin }: AgentConvers
   if (!summary?.hasSession || !summary.session) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-        <SparklesIcon className="h-9 w-9 text-slate-300" />
+        <SparklesIcon className="h-9 w-9 text-stone-300" />
         <p className="mt-3 text-sm font-semibold">Sin sesión del agente</p>
         <p className="mt-1 text-xs leading-5 text-muted-foreground">Esta conversación todavía no ha sido procesada por el nuevo agente.</p>
       </div>
@@ -293,13 +293,13 @@ export function AgentConversationPanel({ conversationId, isAdmin }: AgentConvers
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-4 pt-3">
-      <div className="mb-3 flex items-start justify-between gap-2 rounded-xl bg-slate-950 p-3 text-white dark:bg-slate-800">
+      <div className="mb-3 flex items-start justify-between gap-2 rounded-xl bg-stone-950 p-3 text-white dark:bg-stone-800">
         <div className="min-w-0">
-          <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400">Estado actual</p>
+          <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-stone-400">Estado actual</p>
           <p className="mt-1 text-sm font-bold">{label(session.state)}</p>
-          <p className="mt-1 truncate text-[10px] text-slate-400">Última actividad: {formatDate(session.lastActivityAt)}</p>
+          <p className="mt-1 truncate text-[10px] text-stone-400">Última actividad: {formatDate(session.lastActivityAt)}</p>
         </div>
-        <button type="button" onClick={() => void load(true)} className="rounded-lg p-2 text-slate-300 hover:bg-white/10" title="Actualizar">
+        <button type="button" onClick={() => void load(true)} className="rounded-lg p-2 text-stone-300 hover:bg-white/10" title="Actualizar">
           <ArrowPathIcon className={`h-4 w-4 ${refreshing ? "animate-spin" : ""}`} />
         </button>
       </div>
@@ -315,7 +315,7 @@ export function AgentConversationPanel({ conversationId, isAdmin }: AgentConvers
           {cart.items.length === 0 ? <p className="text-[11px] text-muted-foreground">El carrito está vacío.</p> : (
             <div className="space-y-2">
               {cart.items.map((item) => <div key={item.id} className="flex justify-between gap-2 border-b border-border pb-2 text-[11px] last:border-0 last:pb-0"><div><p className="font-semibold">{item.quantity} × {item.product}</p><p className="text-muted-foreground">{item.color} · talla {item.size}</p></div><span className="shrink-0 font-semibold">{money(item.lineTotal, cart.currency)}</span></div>)}
-              {cart.promotions.map((promotion) => <p key={promotion.id} className="rounded-lg bg-violet-50 px-2 py-1.5 text-[10px] text-violet-700 dark:bg-violet-500/10 dark:text-violet-300">🎁 {promotion.name} · ahorro {money(promotion.discountAmount, cart.currency)}</p>)}
+              {cart.promotions.map((promotion) => <p key={promotion.id} className="rounded-lg bg-brand-surface px-2 py-1.5 text-[10px] text-brand-ink dark:bg-brand/10 dark:text-brand-ink">🎁 {promotion.name} · ahorro {money(promotion.discountAmount, cart.currency)}</p>)}
               <div className="grid grid-cols-2 gap-1 border-t border-border pt-2 text-[11px]"><span className="text-muted-foreground">Descuento</span><span className="text-right">-{money(cart.discountTotal, cart.currency)}</span><span className="font-bold">Total</span><span className="text-right font-bold">{money(cart.total, cart.currency)}</span></div>
             </div>
           )}

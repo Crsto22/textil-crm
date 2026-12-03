@@ -12,7 +12,7 @@ import {
   MagnifyingGlassIcon,
   TruckIcon,
   XMarkIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { ChatAvatar } from "@/components/chat/ChatAvatar"
 import { ChatWallpaperLayer } from "@/components/chat/ChatWallpaperLayer"
@@ -89,7 +89,7 @@ const STATUS_LABEL: Record<WarehouseStatus, string> = {
 
 const STATUS_STYLE: Record<WarehouseStatus, string> = {
   PENDING: "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-200",
-  IN_PROGRESS: "bg-blue-100 text-blue-800 dark:bg-blue-500/20 dark:text-blue-200",
+  IN_PROGRESS: "bg-brand-surface text-brand-ink dark:bg-brand/20 dark:text-brand-ink",
   COMPLETED: "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-200",
 }
 
@@ -178,16 +178,16 @@ function ProductsToPrepare({ items, sale }: { items: SaleItem[]; sale: Warehouse
   return (
     <section className={cn(
       "mx-auto w-full max-w-xl overflow-hidden rounded-2xl border bg-background/95 shadow-lg backdrop-blur-sm",
-      completed ? "border-emerald-500/30" : inProgress ? "border-blue-500/30" : "border-amber-500/30",
+      completed ? "border-emerald-500/30" : inProgress ? "border-brand-accent/30" : "border-amber-500/30",
     )}>
       <header className={cn(
         "border-b border-border/70 px-4 py-3.5 sm:px-5",
-        completed ? "bg-emerald-500/10" : inProgress ? "bg-blue-500/10" : "bg-amber-500/10",
+        completed ? "bg-emerald-500/10" : inProgress ? "bg-brand/10" : "bg-amber-500/10",
       )}>
         <div className="flex items-center gap-3">
           <div className={cn(
             "flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white shadow-sm",
-            completed ? "bg-emerald-500" : inProgress ? "bg-blue-500" : "bg-amber-500",
+            completed ? "bg-emerald-500" : inProgress ? "bg-brand" : "bg-amber-500",
           )}>
             {completed ? <CheckCircleIcon className="h-5 w-5" /> : <ArchiveBoxIcon className="h-5 w-5" />}
           </div>
@@ -268,8 +268,16 @@ function OrderRow({ order, active, onSelect }: { order: WarehouseSale; active: b
         </div>
         <div className="mt-2 flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1.5 text-[10px] text-muted-foreground">
-            {order.hasSalesChat && <DocumentTextIcon className="h-3.5 w-3.5 text-blue-500" title="Chat de Ventas" />}
-            {order.hasShippingChat && <ChatBubbleLeftRightIcon className="h-3.5 w-3.5 text-emerald-500" title="Chat de Envíos" />}
+            {order.hasSalesChat && (
+              <span title="Chat de Ventas" className="inline-flex">
+                <DocumentTextIcon className="h-3.5 w-3.5 text-brand-ink" />
+              </span>
+            )}
+            {order.hasShippingChat && (
+              <span title="Chat de Envíos" className="inline-flex">
+                <ChatBubbleLeftRightIcon className="h-3.5 w-3.5 text-emerald-500" />
+              </span>
+            )}
             <span className="truncate">{order.customerPhone || "Sin teléfono"}</span>
           </div>
           <StatusBadge status={order.warehouseStatus} />
@@ -698,7 +706,7 @@ export default function ShippingPageView() {
           ) : (
             <>
               <header className="shrink-0 border-b border-border bg-background">
-                <div className={cn("flex min-h-[64px] flex-wrap items-center justify-between gap-2 border-l-4 px-3 py-2 md:min-h-[84px] md:flex-nowrap md:gap-4 md:px-4 md:py-3", detail.sale.cancelled ? "border-red-500" : detail.sale.warehouseStatus === "COMPLETED" ? "border-emerald-500" : detail.sale.warehouseStatus === "IN_PROGRESS" ? "border-blue-500" : "border-amber-500")}>
+                <div className={cn("flex min-h-[64px] flex-wrap items-center justify-between gap-2 border-l-4 px-3 py-2 md:min-h-[84px] md:flex-nowrap md:gap-4 md:px-4 md:py-3", detail.sale.cancelled ? "border-red-500" : detail.sale.warehouseStatus === "COMPLETED" ? "border-emerald-500" : detail.sale.warehouseStatus === "IN_PROGRESS" ? "border-brand-accent" : "border-amber-500")}>
                   <div className="flex min-w-0 items-center gap-3">
                     <button type="button" onClick={() => { setSelectedId(null); setDetail(null) }} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground md:hidden" aria-label="Volver a ventas">
                       <ArrowLeftIcon className="h-5 w-5" />
@@ -764,7 +772,7 @@ export default function ShippingPageView() {
                 </details>
 
                 <div className="grid grid-cols-2 border-t border-border">
-                  <button type="button" onClick={() => { if (tab !== "sales") setMessagesLoading(true); setTab("sales") }} className={cn("flex h-11 items-center justify-center gap-2 border-b-2 text-xs font-bold transition-colors", tab === "sales" ? "border-blue-500 text-blue-600 dark:text-blue-300" : "border-transparent text-muted-foreground hover:bg-muted/60 hover:text-foreground")}>
+                  <button type="button" onClick={() => { if (tab !== "sales") setMessagesLoading(true); setTab("sales") }} className={cn("flex h-11 items-center justify-center gap-2 border-b-2 text-xs font-bold transition-colors", tab === "sales" ? "border-brand-accent text-brand-ink dark:text-brand-ink" : "border-transparent text-muted-foreground hover:bg-muted/60 hover:text-foreground")}>
                     <DocumentTextIcon className="h-4 w-4" /> Chat de Ventas
                   </button>
                   <button type="button" onClick={() => { if (tab !== "shipping") setMessagesLoading(true); setTab("shipping") }} className={cn("flex h-11 items-center justify-center gap-2 border-b-2 text-xs font-bold transition-colors", tab === "shipping" ? "border-emerald-500 text-emerald-600 dark:text-emerald-300" : "border-transparent text-muted-foreground hover:bg-muted/60 hover:text-foreground")}>
@@ -816,7 +824,7 @@ export default function ShippingPageView() {
                 <footer className="relative z-20 shrink-0 bg-muted/60 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:px-3 md:pb-3">
                   <ChatWallpaperLayer />
                   <div className="relative z-10 flex min-h-14 items-center justify-center gap-2 rounded-full border border-border/70 bg-background/95 px-4 text-sm font-medium text-muted-foreground shadow-sm">
-                    <CheckCircleIcon className="h-5 w-5 text-blue-500" /> Historial completo en modo lectura
+                    <CheckCircleIcon className="h-5 w-5 text-brand-ink" /> Historial completo en modo lectura
                   </div>
                 </footer>
               ) : shippingUnavailable ? (

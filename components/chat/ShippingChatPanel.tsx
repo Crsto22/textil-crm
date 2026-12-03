@@ -22,7 +22,7 @@ import {
   TagIcon,
   TruckIcon,
   XMarkIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { ChatAvatar } from "@/components/chat/ChatAvatar"
 import { AuthenticatedImageThumbnail } from "@/components/chat/AuthenticatedImageThumbnail"
@@ -1352,7 +1352,7 @@ export function ShippingChatPanel() {
               className={cn(
                 "inline-flex h-8 items-center gap-2 rounded-full border px-3 text-[11px] font-semibold transition-colors",
                 unreadOnly
-                  ? "border-blue-500 bg-blue-500 text-white shadow-sm"
+                  ? "border-brand-accent bg-brand text-white shadow-sm"
                   : "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground",
               )}
             >
@@ -1527,7 +1527,7 @@ export function ShippingChatPanel() {
                 className={cn(
                   "flex h-11 items-center justify-center gap-2 border-b-2 text-xs font-bold transition-colors",
                   chatTab === "sales"
-                    ? "border-blue-500 text-blue-600 dark:text-blue-300"
+                    ? "border-brand-accent text-brand-ink dark:text-brand-ink"
                     : "border-transparent text-muted-foreground hover:bg-muted/60 hover:text-foreground",
                 )}
               >
@@ -1597,7 +1597,7 @@ export function ShippingChatPanel() {
               <footer className="relative z-20 shrink-0 bg-muted/60 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:px-3 md:pb-3">
                 <ChatWallpaperLayer />
                 <div className="relative z-10 flex min-h-14 items-center justify-center gap-2 rounded-full border border-border/70 bg-background/95 px-4 text-sm font-medium text-muted-foreground shadow-sm">
-                  <CheckCircleIcon className="h-5 w-5 text-blue-500" /> Historial de Ventas en modo lectura
+                  <CheckCircleIcon className="h-5 w-5 text-brand-ink" /> Historial de Ventas en modo lectura
                 </div>
               </footer>
             ) : (
@@ -1692,7 +1692,7 @@ export function ShippingChatPanel() {
             <button type="button" onClick={closeAttachmentPreview} disabled={sending} className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/10 disabled:opacity-40" aria-label="Cerrar vista previa"><XMarkIcon className="h-6 w-6" /></button>
             <div className="min-w-0 flex-1 text-center">
               <p className="truncate text-sm font-bold">{activeAttachment.file.name}</p>
-              <p className="text-[10px] text-slate-400">{pendingAttachments.length} {pendingAttachments.length === 1 ? "archivo" : "archivos"}</p>
+              <p className="text-[10px] text-stone-400">{pendingAttachments.length} {pendingAttachments.length === 1 ? "archivo" : "archivos"}</p>
             </div>
             <span className="h-10 w-10" />
           </header>
@@ -1704,17 +1704,17 @@ export function ShippingChatPanel() {
             ) : activeAttachment.file.type.startsWith("video/") ? (
               <video src={activeAttachment.url} controls className="max-h-full max-w-full rounded-lg bg-black" />
             ) : (
-              <div className="flex w-full max-w-sm flex-col items-center rounded-xl bg-white px-6 py-8 text-center text-slate-900 shadow-2xl">
+              <div className="flex w-full max-w-sm flex-col items-center rounded-xl bg-white px-6 py-8 text-center text-stone-900 shadow-2xl">
                 <DocumentIcon className="h-16 w-16 text-emerald-600" />
                 <p className="mt-4 max-w-full break-all text-sm font-bold">{activeAttachment.file.name}</p>
-                <p className="mt-1 text-xs text-slate-500">{fileSize(activeAttachment.file.size)}</p>
+                <p className="mt-1 text-xs text-stone-500">{fileSize(activeAttachment.file.size)}</p>
               </div>
             )}
           </div>
 
           <footer className="shrink-0 border-t border-white/10 bg-[#111b21] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
             <div className="mx-auto flex w-full max-w-2xl items-center gap-2 rounded-lg bg-[#202c33] px-3 py-2">
-              <input value={attachmentCaption} onChange={(event) => setAttachmentCaption(event.target.value)} placeholder="Escribe un mensaje" className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-slate-400" />
+              <input value={attachmentCaption} onChange={(event) => setAttachmentCaption(event.target.value)} placeholder="Escribe un mensaje" className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-stone-400" />
             </div>
             <div className="mx-auto mt-3 flex w-full max-w-2xl items-center gap-2 overflow-x-auto pb-1">
               {pendingAttachments.map((attachment) => (
@@ -1728,7 +1728,7 @@ export function ShippingChatPanel() {
                   <button type="button" onClick={() => removePendingFile(attachment.id)} className="absolute right-0.5 top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-black/70 text-white" aria-label={`Quitar ${attachment.file.name}`}><XMarkIcon className="h-3.5 w-3.5" /></button>
                 </div>
               ))}
-              <button type="button" onClick={() => previewFileInputRef.current?.click()} disabled={sending} className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg border border-slate-500 text-white hover:bg-white/10" aria-label="Agregar más archivos"><PlusIcon className="h-7 w-7" /></button>
+              <button type="button" onClick={() => previewFileInputRef.current?.click()} disabled={sending} className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg border border-stone-500 text-white hover:bg-white/10" aria-label="Agregar más archivos"><PlusIcon className="h-7 w-7" /></button>
               <button type="button" onClick={() => void sendPendingFiles()} disabled={sending || pendingAttachments.length === 0} className="ml-auto flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-[#111b21] shadow-lg hover:bg-emerald-400 disabled:opacity-50" aria-label="Enviar archivos">{sending ? <ArrowPathIcon className="h-6 w-6 animate-spin" /> : <PaperAirplaneIcon className="h-6 w-6" />}</button>
             </div>
           </footer>

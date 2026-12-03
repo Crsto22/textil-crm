@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils"
+import { resolveBackendUrl } from "@/lib/resolve-backend-url"
 
 interface UserAvatarProps {
   nombre?: string | null
@@ -26,7 +27,7 @@ export function UserAvatar({
   textClassName,
   alt,
 }: UserAvatarProps) {
-  const normalizedFotoPerfilUrl = fotoPerfilUrl?.trim() || null
+  const normalizedFotoPerfilUrl = resolveBackendUrl(fotoPerfilUrl?.trim() || null)
   const initials = resolveInitials(nombre, apellido)
   const accessibleLabel =
     alt ??

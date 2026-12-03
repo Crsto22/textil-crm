@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { PhotoIcon } from "@heroicons/react/24/outline"
+import { PhotoIcon } from "@/components/icons/heroicons"
 
 import { authFetch } from "@/lib/auth/auth-fetch"
 import { cn } from "@/lib/utils"

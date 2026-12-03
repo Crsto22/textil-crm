@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { XMarkIcon } from "@heroicons/react/24/outline"
+import { XMarkIcon } from "@/components/icons/heroicons"
 import { Dialog as DialogPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"

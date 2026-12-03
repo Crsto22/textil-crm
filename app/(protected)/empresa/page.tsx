@@ -1,6 +1,6 @@
 "use client"
 
-import { CreditCardIcon, GiftIcon, Squares2X2Icon } from "@heroicons/react/24/outline"
+import { CreditCardIcon, GiftIcon, Squares2X2Icon } from "@/components/icons/heroicons"
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ComboPromocionesTab } from "@/components/empresa/ComboPromocionesTab"

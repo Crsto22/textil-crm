@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CheckIcon, ChevronRightIcon } from "@heroicons/react/24/outline"
+import { CheckIcon, ChevronRightIcon } from "@/components/icons/heroicons"
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"

@@ -14,7 +14,7 @@ import {
   PlusIcon,
   QrCodeIcon,
   TrashIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
@@ -231,7 +231,7 @@ const GEMINI_MODELS = [
 ] as const
 
 const statusMap: Record<WhatsappStatusValue, { label: string; description: string; className: string }> = {
-  INITIALIZING: { label: "Inicializando", description: "Preparando la sesión de WhatsApp Web.", className: "bg-sky-100 text-sky-700" },
+  INITIALIZING: { label: "Inicializando", description: "Preparando la sesión de WhatsApp Web.", className: "bg-brand-surface text-brand-ink" },
   QR_REQUIRED: { label: "QR requerido", description: "Escanea el código con el WhatsApp principal de Kiments.", className: "bg-amber-100 text-amber-700" },
   CONNECTED: { label: "Conectado", description: "WhatsApp está listo para recibir mensajes.", className: "bg-emerald-100 text-emerald-700" },
   DISCONNECTED: { label: "Desconectado", description: "La sesión de WhatsApp no está activa.", className: "bg-red-100 text-red-700" },
@@ -665,7 +665,7 @@ export default function ConexionesPage() {
           onClick={() => setActiveTab("ai")}
           className={`relative flex min-h-12 items-center justify-center gap-2 border-b-2 px-3 py-3 text-sm font-semibold transition-colors ${
             activeTab === "ai"
-              ? "border-blue-500 text-blue-700 dark:text-blue-400"
+              ? "border-brand-accent text-brand-ink dark:text-brand-ink"
               : "border-transparent text-muted-foreground hover:text-foreground"
           }`}
         >
@@ -680,7 +680,7 @@ export default function ConexionesPage() {
           role="tab"
           aria-selected={aiTab === "gemini"}
           onClick={() => setAiTab("gemini")}
-          className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${aiTab === "gemini" ? "bg-background text-blue-700 shadow-sm dark:text-blue-400" : "text-muted-foreground hover:text-foreground"}`}
+          className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${aiTab === "gemini" ? "bg-background text-brand-ink shadow-sm dark:text-brand-ink" : "text-muted-foreground hover:text-foreground"}`}
         >
           <KeyIcon className="h-4 w-4" />
           <span className="hidden sm:inline">Conexión </span>Gemini
@@ -690,7 +690,7 @@ export default function ConexionesPage() {
           role="tab"
           aria-selected={aiTab === "rag"}
           onClick={() => setAiTab("rag")}
-          className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${aiTab === "rag" ? "bg-background text-violet-700 shadow-sm dark:text-violet-400" : "text-muted-foreground hover:text-foreground"}`}
+          className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${aiTab === "rag" ? "bg-background text-brand-ink shadow-sm dark:text-brand-ink" : "text-muted-foreground hover:text-foreground"}`}
         >
           <BookOpenIcon className="h-4 w-4" />
           RAG
@@ -713,7 +713,7 @@ export default function ConexionesPage() {
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-sm font-semibold">Agente de ventas Kiments</h3>
-              <span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${agentConfig.enabled ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"}`}>
+              <span className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${agentConfig.enabled ? "bg-emerald-100 text-emerald-700" : "bg-stone-100 text-stone-600"}`}>
                 {agentConfig.enabled ? "Activo" : "Detenido"}
               </span>
             </div>
@@ -845,7 +845,7 @@ export default function ConexionesPage() {
             onClick={() => setIsMonitoringModalOpen(true)}
             className="flex items-center gap-3 rounded-xl border border-border p-4 text-left transition-colors hover:bg-muted/40"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-surface text-brand-ink dark:bg-brand/15 dark:text-brand-ink">
               <ChartBarIcon className="h-5 w-5" />
             </span>
             <span className="min-w-0 flex-1"><span className="flex items-center justify-between gap-2"><span className="text-sm font-semibold">Monitoreo 24 horas</span><span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${monitoring.health === "HEALTHY" ? "bg-emerald-100 text-emerald-700" : monitoring.health === "ALERT" ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-700"}`}>{monitoring.health === "HEALTHY" ? "Saludable" : monitoring.health === "ALERT" ? "Con errores" : monitoring.health === "WATCH" ? "Observar" : "Sin datos"}</span></span><span className="mt-0.5 block text-xs text-muted-foreground">Ver actividad y errores recientes</span></span>
@@ -949,7 +949,7 @@ export default function ConexionesPage() {
       <div className={activeTab === "ai" && aiTab === "gemini" ? "block" : "hidden"}>
         <section className="space-y-4 rounded-2xl border border-border bg-background p-5 shadow-sm">
           <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-700"><KeyIcon className="h-5 w-5" /></span>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-surface text-brand-ink"><KeyIcon className="h-5 w-5" /></span>
             <div className="min-w-0 flex-1">
               <h3 className="text-sm font-semibold">Conexión con Gemini</h3>
               <p className="text-xs text-muted-foreground">Credencial cifrada y prueba de acceso al modelo usado por el agente.</p>
@@ -978,7 +978,7 @@ export default function ConexionesPage() {
         <DialogContent className="max-h-[90dvh] max-w-2xl overflow-y-auto rounded-2xl">
           <DialogHeader className="text-left">
             <DialogTitle className="flex items-center gap-2">
-              <BookOpenIcon className="h-5 w-5 text-violet-600" />
+              <BookOpenIcon className="h-5 w-5 text-brand-ink" />
               {knowledgeForm.id ? "Editar conocimiento RAG" : "Nuevo RAG"}
             </DialogTitle>
             <DialogDescription>Información validada que IA Kiments utilizará para responder consultas informativas.</DialogDescription>
@@ -1046,7 +1046,7 @@ export default function ConexionesPage() {
         <DialogContent className="max-h-[90dvh] max-w-2xl overflow-y-auto rounded-2xl">
           <DialogHeader className="text-left">
             <DialogTitle className="flex items-center gap-2">
-              <ChartBarIcon className="h-5 w-5 text-blue-600" />
+              <ChartBarIcon className="h-5 w-5 text-brand-ink" />
               Monitoreo de las últimas 24 horas
             </DialogTitle>
             <DialogDescription>Actividad, errores, entregas y duplicados detectados en esta conexión.</DialogDescription>

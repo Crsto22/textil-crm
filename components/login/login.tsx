@@ -3,16 +3,10 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import Autoplay from "embla-carousel-autoplay";
 import { toast } from "sonner";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { KimentsCrmLogo } from "@/components/KimentsCrmLogo";
 import { Button } from "@/components/ui/button";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-} from "@/components/ui/carousel";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/lib/auth/auth-context";
@@ -25,12 +19,7 @@ export function Login() {
   const { user, isAuthenticated, isLoading: isAuthLoading, login } = useAuth();
   const router = useRouter();
 
-  const systemVersion = "v1.0.0";
-  const carouselImages = [
-    "https://images.unsplash.com/photo-1445205170230-053b83016050?w=1200&q=80",
-    "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1200&q=80",
-    "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1200&q=80",
-  ];
+  const systemVersion = "2.0";
 
   useEffect(() => {
     if (!isAuthLoading && isAuthenticated) {
@@ -132,34 +121,14 @@ export function Login() {
       </div>
 
       <div className="relative hidden overflow-hidden lg:block">
-        <Carousel
-          opts={{
-            loop: true,
-            align: "start",
-          }}
-          plugins={[
-            Autoplay({
-              delay: 3000,
-              stopOnInteraction: false,
-            }),
-          ]}
-          className="h-full w-full"
-        >
-          <CarouselContent className="h-screen">
-            {carouselImages.map((image, index) => (
-              <CarouselItem key={image} className="relative h-full">
-                <Image
-                  src={image}
-                  alt={`Login background ${index + 1}`}
-                  fill
-                  className="object-cover"
-                  priority={index === 0}
-                  unoptimized
-                />
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-        </Carousel>
+        <Image
+          src="/img/login/fondo1.jpg"
+          alt="Boutique KIMENTS con blazers y prendas colgadas"
+          fill
+          priority
+          sizes="50vw"
+          className="object-cover"
+        />
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ExclamationTriangleIcon, TrashIcon } from "@heroicons/react/24/outline"
+import { ExclamationTriangleIcon, TrashIcon } from "@/components/icons/heroicons"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
@@ -60,11 +60,11 @@ export default function ConfiguracionPage() {
   return (
     <section className="mx-auto flex w-full max-w-6xl flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-600 dark:text-blue-400">
+        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-ink dark:text-brand-ink">
           Kiments CRM
         </span>
-        <h2 className="text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">Configuracion</h2>
-        <p className="max-w-2xl text-sm leading-6 text-slate-500 dark:text-slate-400">
+        <h2 className="text-2xl font-semibold tracking-tight text-stone-950 dark:text-white">Configuracion</h2>
+        <p className="max-w-2xl text-sm leading-6 text-stone-500 dark:text-stone-400">
           Mantenimiento de datos y canales del CRM.
         </p>
       </div>
@@ -77,8 +77,8 @@ export default function ConfiguracionPage() {
               <ExclamationTriangleIcon className="h-5 w-5" />
             </span>
             <div>
-              <h3 className="text-sm font-semibold text-slate-950 dark:text-white">Eliminar chats de Ventas</h3>
-              <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-500 dark:text-slate-400">
+              <h3 className="text-sm font-semibold text-stone-950 dark:text-white">Eliminar chats de Ventas</h3>
+              <p className="mt-1 max-w-2xl text-sm leading-6 text-stone-500 dark:text-stone-400">
                 Borra las conversaciones, mensajes y archivos del canal de Ventas. No elimina ventas ni clientes.
               </p>
             </div>
@@ -95,8 +95,8 @@ export default function ConfiguracionPage() {
             <div className="flex gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-50 text-orange-600 dark:bg-orange-500/10 dark:text-orange-300"><ExclamationTriangleIcon className="h-5 w-5" /></span>
               <div>
-                <h3 className="text-sm font-semibold text-slate-950 dark:text-white">Eliminar chats de Envíos</h3>
-                <p className="mt-1 text-sm leading-6 text-slate-500 dark:text-slate-400">Borra las conversaciones, mensajes y archivos del canal de Envíos. No elimina pedidos ni ventas.</p>
+                <h3 className="text-sm font-semibold text-stone-950 dark:text-white">Eliminar chats de Envíos</h3>
+                <p className="mt-1 text-sm leading-6 text-stone-500 dark:text-stone-400">Borra las conversaciones, mensajes y archivos del canal de Envíos. No elimina pedidos ni ventas.</p>
               </div>
             </div>
             <Button variant="destructive" className="mt-auto w-full" onClick={() => setSelectedArea("SHIPPING")}><TrashIcon className="h-4 w-4" />Eliminar chats de Envíos</Button>

@@ -10,15 +10,15 @@ interface KimentsLogoProps {
 const sizeClasses = {
   sm: {
     main: "font-[family-name:var(--font-kiments)] text-sm tracking-[0.15em]",
-    sub: "mt-1 text-[7px] font-light uppercase tracking-[0.22em]",
+    sub: "mt-1 font-[family-name:var(--font-sora-light)] text-[7px] font-light uppercase tracking-[0.22em]",
   },
   md: {
     main: "font-[family-name:var(--font-kiments)] text-xl tracking-[0.16em]",
-    sub: "mt-1.5 text-[9px] font-light uppercase tracking-[0.24em]",
+    sub: "mt-1.5 font-[family-name:var(--font-sora-light)] text-[9px] font-light uppercase tracking-[0.24em]",
   },
   lg: {
     main: "font-[family-name:var(--font-kiments)] text-4xl tracking-[0.16em]",
-    sub: "mt-2 text-[10px] font-light uppercase tracking-[0.24em]",
+    sub: "mt-2 font-[family-name:var(--font-sora-light)] text-[10px] font-light uppercase tracking-[0.24em]",
   },
 }
 

@@ -23,7 +23,7 @@ function MobileBottomNav({ hidden, isAdmin, user }: { hidden: boolean; isAdmin: 
   return (
     <nav
       className={cn(
-        "fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200 bg-white/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-10px_28px_rgba(15,23,42,0.10)] backdrop-blur-xl md:hidden dark:border-white/10 dark:bg-slate-950/95 dark:shadow-[0_-10px_28px_rgba(0,0,0,0.35)]",
+        "fixed bottom-0 left-0 right-0 z-40 border-t border-stone-200 bg-white/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-10px_28px_rgba(15,23,42,0.10)] backdrop-blur-xl md:hidden dark:border-white/10 dark:bg-stone-950/95 dark:shadow-[0_-10px_28px_rgba(0,0,0,0.35)]",
         hidden ? "hidden" : "",
       )}
       aria-label="Navegacion principal"
@@ -42,8 +42,8 @@ function MobileBottomNav({ hidden, isAdmin, user }: { hidden: boolean; isAdmin: 
               className={cn(
                 "flex min-w-[78px] shrink-0 grow basis-0 flex-col items-center gap-1 rounded-2xl px-1 py-1.5 text-[11px] font-semibold transition-colors",
                 active
-                  ? "text-slate-950 dark:text-white"
-                  : "text-slate-500 active:bg-slate-100 dark:text-slate-400 dark:active:bg-white/10",
+                  ? "text-stone-950 dark:text-white"
+                  : "text-stone-500 active:bg-stone-100 dark:text-stone-400 dark:active:bg-white/10",
               )}
               aria-current={active ? "page" : undefined}
             >
@@ -52,7 +52,7 @@ function MobileBottomNav({ hidden, isAdmin, user }: { hidden: boolean; isAdmin: 
                   "relative flex h-9 min-w-14 items-center justify-center rounded-full px-4 transition-colors",
                   active
                     ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300"
-                    : "text-slate-700 dark:text-slate-300",
+                    : "text-stone-700 dark:text-stone-300",
                 )}
               >
                 <Icon className="h-6 w-6" />

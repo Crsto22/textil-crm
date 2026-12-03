@@ -12,7 +12,7 @@ import {
   ExclamationTriangleIcon,
   ReceiptPercentIcon,
   ShoppingBagIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { Button } from "@/components/ui/button"
 import { authFetch } from "@/lib/auth/auth-fetch"
@@ -148,7 +148,7 @@ function statusStyle(status: string) {
   if (normalized === "EMITIDA") return "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
   if (normalized === "ANULADA") return "bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300"
   if (normalized === "NC_EMITIDA") return "bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
-  return "bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300"
+  return "bg-stone-100 text-stone-600 dark:bg-stone-700 dark:text-stone-300"
 }
 
 async function readError(response: Response) {
@@ -237,7 +237,7 @@ export function CustomerPurchasesPanel({
       <div className="shrink-0 border-b border-border px-3 py-3">
         <div className="mb-2 flex items-center justify-between">
           <div>
-            <h2 className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Compras del cliente</h2>
+            <h2 className="text-xs font-bold uppercase tracking-widest text-stone-500 dark:text-stone-400">Compras del cliente</h2>
             <p className="mt-0.5 text-[10px] text-muted-foreground">Historial informativo de todas las sucursales</p>
           </div>
           <button
@@ -270,7 +270,7 @@ export function CustomerPurchasesPanel({
               }}
               className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold transition ${
                 filter === item.value
-                  ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
+                  ? "bg-stone-900 text-white dark:bg-white dark:text-stone-900"
                   : "bg-muted text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -444,8 +444,8 @@ function SummaryCard({ icon: Icon, label, value, tone, compact = false }: {
 }) {
   const tones = {
     emerald: "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-300",
-    blue: "bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-300",
-    violet: "bg-violet-50 text-violet-600 dark:bg-violet-500/10 dark:text-violet-300",
+    blue: "bg-brand-surface text-brand-ink dark:bg-brand/10 dark:text-brand-ink",
+    violet: "bg-brand-surface text-brand-ink dark:bg-brand/10 dark:text-brand-ink",
     amber: "bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-300",
   }
   return (

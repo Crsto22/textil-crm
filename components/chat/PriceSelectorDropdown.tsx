@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { PencilSquareIcon, TagIcon } from "@heroicons/react/24/outline"
+import { PencilSquareIcon, TagIcon } from "@/components/icons/heroicons"
 
 import {
   DropdownMenu,
@@ -44,9 +44,9 @@ function getOptionAccentClass(type: PriceType) {
     case "mayor":
       return "bg-amber-500"
     case "editado":
-      return "bg-violet-500"
+      return "bg-brand"
     default:
-      return "bg-slate-400"
+      return "bg-stone-400"
   }
 }
 
@@ -73,8 +73,8 @@ function PriceOptionsList({
             className={cn(
               "flex w-full items-start gap-3 rounded-xl px-4 py-3 text-left transition",
               active
-                ? "bg-slate-100 dark:bg-slate-800/80"
-                : "hover:bg-slate-50 dark:hover:bg-slate-800/60",
+                ? "bg-stone-100 dark:bg-stone-800/80"
+                : "hover:bg-stone-50 dark:hover:bg-stone-800/60",
             )}
           >
             <span
@@ -84,15 +84,15 @@ function PriceOptionsList({
               )}
             />
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+              <p className="text-xs font-semibold text-stone-700 dark:text-stone-200">
                 {option.label}
               </p>
-              <p className="text-sm font-bold tabular-nums text-slate-900 dark:text-slate-100">
+              <p className="text-sm font-bold tabular-nums text-stone-900 dark:text-stone-100">
                 {formatMoney(option.value)}
               </p>
             </div>
             {active && (
-              <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-blue-500" />
+              <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand" />
             )}
           </button>
         )
@@ -101,12 +101,12 @@ function PriceOptionsList({
       {onEditPrice && (
         <>
           {options.length > 0 && (
-            <div className="mx-2 my-1 border-t border-slate-100 dark:border-slate-700/60" />
+            <div className="mx-2 my-1 border-t border-stone-100 dark:border-stone-700/60" />
           )}
           <button
             type="button"
             onClick={onEditPrice}
-            className="flex w-full items-center gap-2.5 rounded-xl px-4 py-3 text-left text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-blue-600 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-blue-400"
+            className="flex w-full items-center gap-2.5 rounded-xl px-4 py-3 text-left text-xs font-semibold text-stone-600 transition-colors hover:bg-stone-50 hover:text-brand-ink dark:text-stone-300 dark:hover:bg-stone-800/80 dark:hover:text-brand-ink"
           >
             <PencilSquareIcon className="h-4 w-4 shrink-0" />
             Editar precio manualmente
@@ -141,7 +141,7 @@ export function PriceSelectorDropdown({
     : undefined
 
   const triggerClass =
-    "inline-flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-500 shadow-sm transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-blue-500/40 dark:hover:bg-blue-500/10 dark:hover:text-blue-300"
+    "inline-flex h-7 w-7 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-500 shadow-sm transition-colors hover:border-brand-line hover:bg-brand-surface hover:text-brand-ink disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-700 dark:bg-stone-900/80 dark:text-stone-300 dark:hover:border-brand-accent/40 dark:hover:bg-brand/10 dark:hover:text-brand-ink"
 
   return (
     <>
@@ -191,12 +191,12 @@ export function PriceSelectorDropdown({
           <DropdownMenuContent
             align={align}
             sideOffset={8}
-            className="w-[240px] rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-[0_18px_45px_rgba(15,23,42,0.18)] backdrop-blur dark:border-slate-700 dark:bg-slate-900/95"
+            className="w-[240px] rounded-2xl border border-stone-200 bg-white/95 p-2 shadow-[0_18px_45px_rgba(15,23,42,0.18)] backdrop-blur dark:border-stone-700 dark:bg-stone-900/95"
           >
-            <DropdownMenuLabel className="px-2 pb-1 text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">
+            <DropdownMenuLabel className="px-2 pb-1 text-xs font-bold uppercase tracking-wide text-stone-400 dark:text-stone-500">
               Opciones de precio
             </DropdownMenuLabel>
-            <DropdownMenuSeparator className="mx-0 my-1 bg-slate-200 dark:bg-slate-700" />
+            <DropdownMenuSeparator className="mx-0 my-1 bg-stone-200 dark:bg-stone-700" />
             {options.length > 0 && (
               <DropdownMenuRadioGroup
                 value={selectedType ?? options[0]?.type}
@@ -210,7 +210,7 @@ export function PriceSelectorDropdown({
                       value={option.type}
                       className={cn(
                         "mb-1 items-start rounded-xl px-3 py-2.5 pl-8 last:mb-0",
-                        active && "bg-slate-50 dark:bg-slate-800/80",
+                        active && "bg-stone-50 dark:bg-stone-800/80",
                       )}
                     >
                       <div className="flex w-full min-w-0 flex-col gap-0.5">
@@ -221,11 +221,11 @@ export function PriceSelectorDropdown({
                               getOptionAccentClass(option.type),
                             )}
                           />
-                          <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                          <span className="text-xs font-semibold text-stone-700 dark:text-stone-200">
                             {option.label}
                           </span>
                         </div>
-                        <span className="text-sm font-bold tabular-nums text-slate-900 dark:text-slate-100">
+                        <span className="text-sm font-bold tabular-nums text-stone-900 dark:text-stone-100">
                           {formatMoney(option.value)}
                         </span>
                       </div>
@@ -237,12 +237,12 @@ export function PriceSelectorDropdown({
             {onEditPrice && (
               <>
                 {options.length > 0 && (
-                  <DropdownMenuSeparator className="mx-0 my-1 bg-slate-200 dark:bg-slate-700" />
+                  <DropdownMenuSeparator className="mx-0 my-1 bg-stone-200 dark:bg-stone-700" />
                 )}
                 <button
                   type="button"
                   onClick={onEditPrice}
-                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-blue-600 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-blue-400"
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold text-stone-600 transition-colors hover:bg-stone-50 hover:text-brand-ink dark:text-stone-300 dark:hover:bg-stone-800/80 dark:hover:text-brand-ink"
                 >
                   <PencilSquareIcon className="h-4 w-4 shrink-0" />
                   Editar precio manualmente

@@ -16,7 +16,7 @@ import {
   UserPlusIcon,
   UserIcon,
   XMarkIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
@@ -351,7 +351,7 @@ export function ChatSidebar({ conversationId, clientPhone, contactName, onClose,
   const registerClientForm = (
     <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 pb-5 pt-3">
       {isEditingClient ? (
-        <section className="rounded-2xl border border-blue-100 bg-blue-50/60 p-3 text-xs text-blue-700 dark:border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-300">
+        <section className="rounded-2xl border border-brand-line bg-brand-surface/60 p-3 text-xs text-brand-ink dark:border-brand-accent/20 dark:bg-brand/10 dark:text-brand-ink">
           Edita los datos del cliente. El celular se utiliza para mantenerlo sincronizado con el chat.
         </section>
       ) : null}
@@ -423,7 +423,7 @@ export function ChatSidebar({ conversationId, clientPhone, contactName, onClose,
           <button
             type="button"
             onClick={() => handleRegisterOpenChange(true)}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-emerald-600 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-slate-200 disabled:hover:bg-white dark:border-slate-700 dark:bg-slate-900 dark:text-emerald-400 dark:hover:bg-emerald-500/10 dark:disabled:hover:bg-slate-900"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-white text-emerald-600 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-stone-200 disabled:hover:bg-white dark:border-stone-700 dark:bg-stone-900 dark:text-emerald-400 dark:hover:bg-emerald-500/10 dark:disabled:hover:bg-stone-900"
             aria-label={context?.cliente ? "Editar cliente" : "Registrar cliente"}
             title={context?.cliente ? "Editar cliente" : "Registrar cliente"}
           >
@@ -460,7 +460,7 @@ export function ChatSidebar({ conversationId, clientPhone, contactName, onClose,
       ) : (
         <div className="relative flex min-h-0 flex-1 flex-col gap-2 overflow-hidden px-3 py-2">
           <div className="flex shrink-0 items-center justify-between py-1">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+            <h2 className="text-xs font-bold uppercase tracking-widest text-stone-500 dark:text-stone-400">
               Panel de Venta
             </h2>
             <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
@@ -469,13 +469,13 @@ export function ChatSidebar({ conversationId, clientPhone, contactName, onClose,
           </div>
 
           <section className="grid grid-cols-2 gap-2 sm:hidden">
-            <div className="flex items-center gap-2 rounded-2xl border border-slate-100 bg-white px-3 py-2.5 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80">
-              <BuildingStorefrontIcon className="h-4 w-4 shrink-0 text-blue-500" />
+            <div className="flex items-center gap-2 rounded-2xl border border-stone-100 bg-white px-3 py-2.5 shadow-sm dark:border-stone-700/60 dark:bg-stone-800/80">
+              <BuildingStorefrontIcon className="h-4 w-4 shrink-0 text-brand-ink" />
               <div className="min-w-0 flex-1">
-                <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                <p className="text-[9px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                   Sucursal WhatsApp
                 </p>
-                <p className="truncate text-xs font-medium text-slate-800 dark:text-slate-100">
+                <p className="truncate text-xs font-medium text-stone-800 dark:text-stone-100">
                   {currentSucursalDisplayName}
                 </p>
               </div>
@@ -488,29 +488,29 @@ export function ChatSidebar({ conversationId, clientPhone, contactName, onClose,
                 setComprobanteSheetOpen(true)
               }}
               disabled={comprobanteOptions.length === 0}
-              className="flex items-center gap-2 rounded-2xl border border-slate-100 bg-white px-3 py-2.5 text-left shadow-sm transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700/60 dark:bg-slate-800/80 dark:hover:bg-slate-700/40"
+              className="flex items-center gap-2 rounded-2xl border border-stone-100 bg-white px-3 py-2.5 text-left shadow-sm transition hover:bg-stone-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-700/60 dark:bg-stone-800/80 dark:hover:bg-stone-700/40"
             >
-              <ClipboardDocumentListIcon className="h-4 w-4 shrink-0 text-violet-500" />
+              <ClipboardDocumentListIcon className="h-4 w-4 shrink-0 text-brand-ink" />
               <div className="min-w-0 flex-1">
-                <p className="text-[9px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+                <p className="text-[9px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                   Comprobante
                 </p>
-                <p className="truncate text-xs font-medium text-slate-800 dark:text-slate-100">
+                <p className="truncate text-xs font-medium text-stone-800 dark:text-stone-100">
                   {currentComprobanteDisplayName}
                 </p>
               </div>
-              <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-slate-300 dark:text-slate-600" />
+              <ChevronRightIcon className="h-3.5 w-3.5 shrink-0 text-stone-300 dark:text-stone-600" />
             </button>
           </section>
 
           <section className="hidden shrink-0 grid-cols-2 gap-2 px-1 sm:grid">
             <div className="min-w-0 space-y-1">
-              <p className="truncate text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+              <p className="truncate text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                 Sucursal
               </p>
               <div className="min-w-0">
-                <div className="flex h-9 items-center rounded-md border border-slate-200 bg-slate-50 px-3 dark:border-slate-700 dark:bg-slate-800">
-                  <span className="truncate text-xs font-medium text-slate-500 dark:text-slate-300">
+                <div className="flex h-9 items-center rounded-md border border-stone-200 bg-stone-50 px-3 dark:border-stone-700 dark:bg-stone-800">
+                  <span className="truncate text-xs font-medium text-stone-500 dark:text-stone-300">
                     {currentSucursalDisplayName}
                   </span>
                 </div>
@@ -518,7 +518,7 @@ export function ChatSidebar({ conversationId, clientPhone, contactName, onClose,
             </div>
 
             <div className="min-w-0 space-y-1">
-              <p className="truncate text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
+              <p className="truncate text-[10px] font-bold uppercase tracking-widest text-stone-400 dark:text-stone-500">
                 Comprobante
               </p>
               <div className="min-w-0">
@@ -568,7 +568,7 @@ export function ChatSidebar({ conversationId, clientPhone, contactName, onClose,
 
       {isMobileDrawer ? (
         <Sheet open={registerOpen} onOpenChange={handleRegisterOpenChange}>
-          <SheetContent side="bottom" className="flex h-[92dvh] flex-col gap-0 overflow-hidden rounded-t-3xl border-slate-200 p-0 pt-5 dark:border-slate-700">
+          <SheetContent side="bottom" className="flex h-[92dvh] flex-col gap-0 overflow-hidden rounded-t-3xl border-stone-200 p-0 pt-5 dark:border-stone-700">
             <SheetTitle className="sr-only">
               {isEditingClient ? "Editar cliente" : "Registrar cliente"}
             </SheetTitle>
@@ -577,7 +577,7 @@ export function ChatSidebar({ conversationId, clientPhone, contactName, onClose,
         </Sheet>
       ) : (
         <Dialog open={registerOpen} onOpenChange={handleRegisterOpenChange}>
-          <DialogContent className="flex max-h-[88vh] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-xl border-slate-200 p-0 pt-5 dark:border-slate-700">
+          <DialogContent className="flex max-h-[88vh] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-xl border-stone-200 p-0 pt-5 dark:border-stone-700">
             <DialogTitle className="sr-only">
               {isEditingClient ? "Editar cliente" : "Registrar cliente"}
             </DialogTitle>
@@ -588,26 +588,26 @@ export function ChatSidebar({ conversationId, clientPhone, contactName, onClose,
 
       <Sheet open={comprobanteSheetOpen} onOpenChange={setComprobanteSheetOpen}>
         <SheetContent side="bottom" className="flex h-[70dvh] flex-col gap-0 p-0">
-          <SheetHeader className="shrink-0 border-b border-slate-100 px-4 pb-3 pt-4 dark:border-slate-700/60">
+          <SheetHeader className="shrink-0 border-b border-stone-100 px-4 pb-3 pt-4 dark:border-stone-700/60">
             <SheetTitle className="text-sm">Seleccionar Comprobante</SheetTitle>
           </SheetHeader>
 
           <div className="shrink-0 px-4 pt-3">
             <div className="relative">
-              <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
               <input
                 type="text"
                 placeholder="Buscar comprobante..."
                 value={sheetSearchComprobante}
                 onChange={(event) => setSheetSearchComprobante(event.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="w-full rounded-xl border border-stone-200 bg-white py-2.5 pl-9 pr-3 text-sm placeholder:text-stone-400 focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100"
               />
             </div>
           </div>
 
           <div className="min-h-0 flex-1 space-y-1 overflow-y-auto px-4 pb-6 pt-2">
             {filteredComprobanteSheetOptions.length === 0 ? (
-              <div className="flex h-full items-center justify-center text-sm text-slate-400">
+              <div className="flex h-full items-center justify-center text-sm text-stone-400">
                 No se encontraron comprobantes
               </div>
             ) : (
@@ -623,19 +623,19 @@ export function ChatSidebar({ conversationId, clientPhone, contactName, onClose,
                     }}
                     className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm transition ${
                       isSelected
-                        ? "bg-violet-50 font-semibold text-violet-700 dark:bg-violet-500/10 dark:text-violet-300"
-                        : "text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800/60"
+                        ? "bg-brand-surface font-semibold text-brand-ink dark:bg-brand/10 dark:text-brand-ink"
+                        : "text-stone-700 hover:bg-stone-50 dark:text-stone-200 dark:hover:bg-stone-800/60"
                     }`}
                   >
                     <span className="min-w-0">
                       <span className="block truncate">{option.label}</span>
                       {option.description ? (
-                        <span className="block truncate text-xs text-slate-400 dark:text-slate-500">
+                        <span className="block truncate text-xs text-stone-400 dark:text-stone-500">
                           {option.description}
                         </span>
                       ) : null}
                     </span>
-                    {isSelected ? <CheckCircleIcon className="h-4 w-4 shrink-0 text-violet-500" /> : null}
+                    {isSelected ? <CheckCircleIcon className="h-4 w-4 shrink-0 text-brand-ink" /> : null}
                   </button>
                 )
               })

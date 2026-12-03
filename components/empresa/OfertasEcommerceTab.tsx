@@ -7,7 +7,7 @@ import {
   PlusIcon,
   TagIcon,
   TrashIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -49,9 +49,9 @@ function getEstadoBadge(estado: string) {
     case "vencida":
       return "bg-rose-100 text-rose-700"
     case "indefinida":
-      return "bg-slate-100 text-slate-600"
+      return "bg-stone-100 text-stone-600"
     default:
-      return "bg-slate-100 text-slate-500"
+      return "bg-stone-100 text-stone-500"
   }
 }
 

@@ -7,7 +7,7 @@ import {
   CheckIcon,
   ChevronUpDownIcon,
   PlusIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -76,7 +76,7 @@ export function ComboboxOptionAvatar({
         "inline-flex shrink-0 items-center justify-center rounded-full font-bold uppercase",
         sizeClasses,
         option.avatarClassName ??
-          "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300",
+          "bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300",
         className,
       )}
     >

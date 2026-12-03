@@ -24,13 +24,13 @@ export function LoaderSpinner({ size = "md", text, className }: LoaderSpinnerPro
     <div className={cn("flex flex-col items-center justify-center gap-2.5", className)} role="status" aria-live="polite">
       <div className={cn("flex items-center", cfg.gap)} aria-hidden="true">
         <span
-          className={cn("block animate-pulse rounded-full bg-blue-500 dark:bg-blue-400", cfg.dot)}
+          className={cn("block animate-pulse rounded-full bg-brand dark:bg-brand", cfg.dot)}
         />
         <span
-          className={cn("block animate-pulse rounded-full bg-blue-500 [animation-delay:150ms] dark:bg-blue-400", cfg.dot)}
+          className={cn("block animate-pulse rounded-full bg-brand [animation-delay:150ms] dark:bg-brand", cfg.dot)}
         />
         <span
-          className={cn("block animate-pulse rounded-full bg-blue-500 [animation-delay:300ms] dark:bg-blue-400", cfg.dot)}
+          className={cn("block animate-pulse rounded-full bg-brand [animation-delay:300ms] dark:bg-brand", cfg.dot)}
         />
       </div>
       {text ? <p className="text-xs font-medium text-muted-foreground">{text}</p> : null}

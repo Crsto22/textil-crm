@@ -18,7 +18,7 @@ import {
   NoSymbolIcon,
   PhotoIcon,
   ShieldCheckIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
@@ -345,7 +345,7 @@ function ReviewDialog({ sale, open, onOpenChange, onUpdated }: {
       }
     }}>
       <DialogContent className="max-h-[92dvh] overflow-y-auto p-0 sm:max-w-4xl" showCloseButton={!loading && !filmLoading}>
-        <DialogHeader className="border-b bg-gradient-to-r from-slate-50 to-white px-5 py-4 dark:from-slate-950 dark:to-background">
+        <DialogHeader className="border-b bg-gradient-to-r from-stone-50 to-white px-5 py-4 dark:from-stone-950 dark:to-background">
           <DialogTitle className="flex items-center gap-2">
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
               <ShieldCheckIcon className="h-5 w-5" />
@@ -360,10 +360,10 @@ function ReviewDialog({ sale, open, onOpenChange, onUpdated }: {
               <div className={cn(
                 "flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-semibold",
                 filmRequiresReview
-                  ? "border-violet-300 bg-violet-50 text-violet-800 dark:border-violet-800 dark:bg-violet-500/10 dark:text-violet-200"
+                  ? "border-brand-line bg-brand-surface text-brand-ink dark:border-brand-accent dark:bg-brand/10 dark:text-brand-ink"
                   : "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-300",
               )}>
-                {filmRequiresReview ? <span className="flex h-5 w-5 items-center justify-center rounded-full bg-violet-600 text-[10px] text-white">1</span> : <CheckCircleIcon className="h-5 w-5" />}
+                {filmRequiresReview ? <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand text-[10px] text-white">1</span> : <CheckCircleIcon className="h-5 w-5" />}
                 <span>Pago del film</span>
               </div>
               <div className={cn("h-px w-5", filmRequiresReview ? "bg-border" : "bg-emerald-400")} />
@@ -382,15 +382,15 @@ function ReviewDialog({ sale, open, onOpenChange, onUpdated }: {
 
         {filmRequiresReview && showFilmReview ? (
           <div className="grid min-h-[500px] md:grid-cols-[1.15fr_.85fr]">
-            <div className="flex min-h-80 items-center justify-center bg-violet-50/60 p-5 dark:bg-violet-950/10">
+            <div className="flex min-h-80 items-center justify-center bg-brand-surface/60 p-5 dark:bg-brand-surface/10">
               {filmMediaUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={filmMediaUrl} alt="Comprobante del film protector" className="max-h-[62dvh] max-w-full rounded-xl object-contain shadow-sm" />
-              ) : <div className="h-64 w-52 animate-pulse rounded-xl bg-violet-100 dark:bg-violet-900/30" />}
+              ) : <div className="h-64 w-52 animate-pulse rounded-xl bg-brand-surface dark:bg-brand-surface/30" />}
             </div>
             <div className="flex flex-col border-t p-5 md:border-l md:border-t-0">
               <div className="flex items-start gap-3">
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-surface text-brand-ink dark:bg-brand/15 dark:text-brand-ink">
                   <ShieldCheckIcon className="h-5 w-5" />
                 </span>
                 <div>
@@ -399,9 +399,9 @@ function ReviewDialog({ sale, open, onOpenChange, onUpdated }: {
                 </div>
               </div>
 
-              <div className="mt-5 rounded-2xl border border-violet-200 bg-violet-50 p-4 dark:border-violet-800 dark:bg-violet-500/10">
-                <p className="text-xs font-medium text-violet-700 dark:text-violet-300">Monto esperado</p>
-                <p className="mt-1 text-3xl font-black text-violet-900 dark:text-violet-100">{money(sale?.filmAmount || 2)}</p>
+              <div className="mt-5 rounded-2xl border border-brand-line bg-brand-surface p-4 dark:border-brand-accent dark:bg-brand/10">
+                <p className="text-xs font-medium text-brand-ink dark:text-brand-ink">Monto esperado</p>
+                <p className="mt-1 text-3xl font-black text-brand-ink dark:text-brand-ink">{money(sale?.filmAmount || 2)}</p>
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-2 text-sm">
@@ -444,7 +444,7 @@ function ReviewDialog({ sale, open, onOpenChange, onUpdated }: {
                 ) : (
                   <>
                     <Button variant="outline" disabled={filmLoading} onClick={() => setFilmRejecting(true)}>Rechazar solo film</Button>
-                    <Button className="bg-violet-600 hover:bg-violet-700" disabled={filmLoading} onClick={() => void decideFilm("ACCEPT")}>
+                    <Button className="bg-brand hover:bg-brand" disabled={filmLoading} onClick={() => void decideFilm("ACCEPT")}>
                       {filmLoading ? "Procesando..." : "Aceptar pago del film"}
                     </Button>
                   </>
@@ -455,12 +455,12 @@ function ReviewDialog({ sale, open, onOpenChange, onUpdated }: {
         ) : (
           <>
         <div className="grid min-h-[460px] md:grid-cols-[1.25fr_.75fr]">
-          <div className="flex min-h-80 items-center justify-center bg-slate-100 p-4 dark:bg-black/30">
+          <div className="flex min-h-80 items-center justify-center bg-stone-100 p-4 dark:bg-black/30">
             {mediaUrl ? <>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={mediaUrl} alt="Comprobante de pago" className="max-h-[62dvh] max-w-full object-contain" />
             </>
-              : <div className="h-64 w-52 animate-pulse rounded-xl bg-slate-200 dark:bg-white/10" />}
+              : <div className="h-64 w-52 animate-pulse rounded-xl bg-stone-200 dark:bg-white/10" />}
           </div>
           <div className="space-y-4 border-t p-5 md:border-l md:border-t-0">
             <div className="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-500/10">
@@ -573,11 +573,11 @@ function SaleDetailContent({ sale }: {
           "flex items-start gap-3 rounded-2xl border p-4",
           sale.deliveryMethod === "SHALOM"
             ? "border-orange-200 bg-orange-50/70 dark:border-orange-500/25 dark:bg-orange-500/10"
-            : "border-sky-200 bg-sky-50/70 dark:border-sky-500/25 dark:bg-sky-500/10",
+            : "border-brand-line bg-brand-surface/70 dark:border-brand-accent/25 dark:bg-brand/10",
         )}>
           <span className={cn(
             "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-background shadow-sm ring-1 ring-black/5 dark:ring-white/10",
-            sale.deliveryMethod === "SHALOM" ? "text-orange-700" : "text-sky-700",
+            sale.deliveryMethod === "SHALOM" ? "text-orange-700" : "text-brand-ink",
           )}>
             {sale.deliveryMethod === "SHALOM" ? (
               <Image src="/img/shalom-delivery.png" alt="Shalom" width={28} height={28} className="h-7 w-7 rounded-md object-cover" />
@@ -652,7 +652,7 @@ function SaleDetail({ sale, open, onOpenChange, canChat, openingChat, onChat }: 
 
   const header = (
     <div className="flex items-center gap-3">
-      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300"><EyeIcon className="h-5 w-5" /></span>
+      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-surface text-brand-ink dark:bg-brand/15 dark:text-brand-ink"><EyeIcon className="h-5 w-5" /></span>
       <div><p className="font-bold">Detalle de la venta</p><p className="text-xs text-muted-foreground">Pedido #{sale.saleId}</p></div>
     </div>
   )
@@ -762,7 +762,7 @@ function SearchSale({ open, onOpenChange, onFound }: {
       </div>
       <div className="grid grid-cols-2 gap-2">
         <Button type="button" variant="outline" onClick={() => changeOpen(false)} disabled={searching}>Cancelar</Button>
-        <Button type="submit" className="bg-blue-600 text-white hover:bg-blue-700" disabled={searching || !saleId}>
+        <Button type="submit" className="bg-brand text-white hover:bg-brand" disabled={searching || !saleId}>
           {searching ? <ArrowPathIcon className="h-4 w-4 animate-spin" /> : <MagnifyingGlassIcon className="h-4 w-4" />}
           {searching ? "Buscando..." : "Buscar pedido"}
         </Button>
@@ -770,7 +770,7 @@ function SearchSale({ open, onOpenChange, onFound }: {
     </form>
   )
 
-  const heading = <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 text-white"><MagnifyingGlassIcon className="h-5 w-5" /></span><span>Buscar pedido</span></div>
+  const heading = <div className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white"><MagnifyingGlassIcon className="h-5 w-5" /></span><span>Buscar pedido</span></div>
 
   if (desktop) return (
     <Dialog open={open} onOpenChange={changeOpen}>
@@ -971,22 +971,22 @@ export default function CrmSalesPage() {
     sale.reviewStatus === "ACCEPTED" && "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
     sale.reviewStatus === "REJECTED" && "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300",
     (sale.reviewStatus === "PROCESSING" || sale.reviewStatus === "NO_EVIDENCE")
-      && "bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300",
+      && "bg-stone-100 text-stone-600 dark:bg-stone-700 dark:text-stone-300",
   )
 
   const sourceClass = (sale: CrmSale) => cn(
     "mt-1 inline-flex w-fit rounded-full px-2 py-0.5 text-[10px] font-bold ring-1",
     sale.source === "IA_KIMENTS"
-      ? "bg-violet-50 text-violet-700 ring-violet-200 dark:bg-violet-500/10 dark:text-violet-300 dark:ring-violet-500/30"
-      : "bg-blue-50 text-blue-700 ring-blue-200 dark:bg-blue-500/10 dark:text-blue-300 dark:ring-blue-500/30",
+      ? "bg-brand-surface text-brand-ink ring-brand-line dark:bg-brand/10 dark:text-brand-ink dark:ring-brand-accent/30"
+      : "bg-brand-surface text-brand-ink ring-brand-line dark:bg-brand/10 dark:text-brand-ink dark:ring-brand-accent/30",
   )
 
   return (
-    <main className="min-h-full bg-background sm:bg-slate-50/70 sm:p-3 dark:sm:bg-transparent">
+    <main className="min-h-full bg-background sm:bg-stone-50/70 sm:p-3 dark:sm:bg-transparent">
       <div className="w-full sm:space-y-3">
-        <section className="border-b border-border bg-background px-3 pb-3 pt-2 sm:rounded-2xl sm:border sm:border-slate-100 sm:p-4 sm:shadow-sm dark:sm:border-slate-700/60 dark:sm:bg-slate-800/80">
+        <section className="border-b border-border bg-background px-3 pb-3 pt-2 sm:rounded-2xl sm:border sm:border-stone-100 sm:p-4 sm:shadow-sm dark:sm:border-stone-700/60 dark:sm:bg-stone-800/80">
           {canChat ? <div className="mb-3 hidden justify-end sm:flex">
-            <Button type="button" className="bg-blue-600 text-white hover:bg-blue-700" onClick={() => setSearchSaleOpen(true)}>
+            <Button type="button" className="bg-brand text-white hover:bg-brand" onClick={() => setSearchSaleOpen(true)}>
               <MagnifyingGlassIcon className="h-4 w-4" />
               Buscar pedido
             </Button>
@@ -1002,7 +1002,7 @@ export default function CrmSalesPage() {
                 className="h-10 pl-9"
               />
             </div>
-            {canChat ? <Button type="button" variant="outline" size="icon" className="h-10 w-10 shrink-0 border-blue-200 text-blue-700" onClick={() => setSearchSaleOpen(true)} aria-label="Buscar pedido" title="Buscar pedido">
+            {canChat ? <Button type="button" variant="outline" size="icon" className="h-10 w-10 shrink-0 border-brand-line text-brand-ink" onClick={() => setSearchSaleOpen(true)} aria-label="Buscar pedido" title="Buscar pedido">
               <HashtagIcon className="h-4 w-4" />
             </Button> : null}
             <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
@@ -1197,7 +1197,7 @@ export default function CrmSalesPage() {
             </div>
           </div>
 
-          <div className="mt-4 border-t border-slate-100 pt-3 dark:border-slate-700/60">
+          <div className="mt-4 border-t border-stone-100 pt-3 dark:border-stone-700/60">
             <div className="flex items-center gap-2">
               <Button type="button" variant="outline" size="icon-sm" className="hidden shrink-0 rounded-full sm:inline-flex" onClick={() => scrollDays(-1)} aria-label="Ver días anteriores">
                 <ChevronLeftIcon className="h-4 w-4" />
@@ -1220,15 +1220,15 @@ export default function CrmSalesPage() {
                     className={cn(
                       "min-w-[64px] snap-start rounded-xl border px-1.5 py-2 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:min-w-[82px] sm:px-2 xl:min-w-0 xl:basis-[calc((100%-4.5rem)/10)] xl:shrink-0",
                       active
-                        ? "border-blue-600 bg-blue-600 text-white shadow-sm dark:border-blue-500 dark:bg-blue-500"
-                        : "border-slate-200 bg-white text-foreground hover:border-blue-300 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-900/40 dark:hover:border-blue-700 dark:hover:bg-blue-950/30",
+                        ? "border-brand-accent bg-brand text-white shadow-sm dark:border-brand-accent dark:bg-brand"
+                        : "border-stone-200 bg-white text-foreground hover:border-brand-line hover:bg-brand-surface dark:border-stone-700 dark:bg-stone-900/40 dark:hover:border-brand-accent dark:hover:bg-brand-surface/30",
                     )}
                   >
-                    <span className={cn("block truncate text-[10px] font-semibold uppercase", active ? "text-blue-100" : "text-muted-foreground")}>
+                    <span className={cn("block truncate text-[10px] font-semibold uppercase", active ? "text-brand-ink" : "text-muted-foreground")}>
                       {day.relativeLabel ?? day.weekday}
                     </span>
                     <span className="block text-lg font-bold leading-5">{day.dayNumber}</span>
-                    <span className={cn("block text-[10px] uppercase", active ? "text-blue-100" : "text-muted-foreground")}>{day.month}</span>
+                    <span className={cn("block text-[10px] uppercase", active ? "text-brand-ink" : "text-muted-foreground")}>{day.month}</span>
                   </button>
                 )
               })}
@@ -1241,7 +1241,7 @@ export default function CrmSalesPage() {
 
         </section>
 
-        <section className="overflow-hidden bg-background sm:space-y-3 sm:rounded-2xl sm:border sm:border-slate-100 sm:bg-white sm:p-3 sm:shadow-sm dark:sm:border-slate-700/60 dark:sm:bg-slate-800/80">
+        <section className="overflow-hidden bg-background sm:space-y-3 sm:rounded-2xl sm:border sm:border-stone-100 sm:bg-white sm:p-3 sm:shadow-sm dark:sm:border-stone-700/60 dark:sm:bg-stone-800/80">
           <div className="hidden overflow-x-auto lg:block">
             <table className="w-full min-w-[1050px] text-sm">
               <thead>
@@ -1283,9 +1283,9 @@ export default function CrmSalesPage() {
                       <div className="flex flex-col items-start gap-1">
                       <span className={cn(
                         "inline-flex rounded-full px-2.5 py-1 text-xs font-semibold",
-                        sale.deliveryMethod === "PICKUP" && "bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300",
+                        sale.deliveryMethod === "PICKUP" && "bg-brand-surface text-brand-ink dark:bg-brand/15 dark:text-brand-ink",
                         sale.deliveryMethod === "SHALOM" && "bg-orange-100 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300",
-                        !sale.deliveryMethod && "bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300",
+                        !sale.deliveryMethod && "bg-stone-100 text-stone-600 dark:bg-stone-700 dark:text-stone-300",
                       )}>
                         {sale.deliveryMethod === "PICKUP" ? <BuildingStorefrontIcon className="mr-1 h-4 w-4" /> : null}
                         {sale.deliveryMethod === "SHALOM" ? (
@@ -1311,7 +1311,7 @@ export default function CrmSalesPage() {
                       </span>
                     </td>
                     {showActions ? <td className="px-3 py-3 text-center"><div className="flex justify-center gap-2">
-                      <Button size="icon-sm" className="bg-blue-600 text-white shadow-sm hover:bg-blue-700" title="Ver detalle" aria-label="Ver detalle" onClick={() => setDetailSale(sale)}><EyeIcon /></Button>
+                      <Button size="icon-sm" className="bg-brand text-white shadow-sm hover:bg-brand" title="Ver detalle" aria-label="Ver detalle" onClick={() => setDetailSale(sale)}><EyeIcon /></Button>
                       {isAdmin && sale.source === "IA_KIMENTS" && sale.reviewStatus === "PENDING" ? <Button size="icon-sm" className="bg-amber-500 text-white shadow-sm hover:bg-amber-600" title="Validar pago" aria-label="Validar pago" onClick={() => setSelected(sale)}><ShieldCheckIcon /></Button> : null}
                       {canChat ? <Button size="icon-sm" className="bg-emerald-600 text-white shadow-sm hover:bg-emerald-700" disabled={!(sale.whatsappPhone || sale.customerPhone) || openingChatId === sale.saleId} title={!(sale.whatsappPhone || sale.customerPhone) ? "Sin celular registrado" : "Chatear"} aria-label="Chatear" onClick={() => void openShippingChat(sale)}><ChatBubbleLeftRightIcon className={cn(openingChatId === sale.saleId && "animate-pulse")} /></Button> : null}
                     </div></td> : null}
@@ -1321,31 +1321,31 @@ export default function CrmSalesPage() {
             </table>
           </div>
 
-          <div className="divide-y divide-slate-200 dark:divide-slate-700 lg:hidden">
+          <div className="divide-y divide-stone-200 dark:divide-stone-700 lg:hidden">
             {loading ? (
               <div className="p-8">
                 <LoaderSpinner text="Cargando ventas..." />
               </div>
             ) : data.content.length === 0 ? (
-              <div className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+              <div className="p-8 text-center text-sm text-stone-500 dark:text-stone-400">
                 Sin ventas para los filtros seleccionados
               </div>
             ) : data.content.map((sale) => (
-              <article key={sale.saleId} className="px-3 py-3 transition-colors active:bg-slate-50 dark:active:bg-slate-900/40">
+              <article key={sale.saleId} className="px-3 py-3 transition-colors active:bg-stone-50 dark:active:bg-stone-900/40">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <p className="text-sm font-bold text-slate-900 dark:text-slate-100">#{sale.saleId}</p>
+                      <p className="text-sm font-bold text-stone-900 dark:text-stone-100">#{sale.saleId}</p>
                       <span className={sourceClass(sale)}>{sale.source === "IA_KIMENTS" ? "IA" : sale.source}</span>
                     </div>
-                    <p className="mt-1 truncate text-xs font-medium text-slate-800 dark:text-slate-200">
+                    <p className="mt-1 truncate text-xs font-medium text-stone-800 dark:text-stone-200">
                       {sale.customerName || "Cliente WhatsApp"}
-                      <span className="font-normal text-slate-400"> · {sale.items.length} {sale.items.length === 1 ? "artículo" : "artículos"}</span>
+                      <span className="font-normal text-stone-400"> · {sale.items.length} {sale.items.length === 1 ? "artículo" : "artículos"}</span>
                     </p>
                   </div>
                   <div className="shrink-0 text-right">
-                    <p className="text-sm font-bold tabular-nums text-slate-900 dark:text-slate-100">{money(sale.total)}</p>
-                    <p className="mt-1 text-[10px] text-slate-400">{dateTime(sale.createdAt)}</p>
+                    <p className="text-sm font-bold tabular-nums text-stone-900 dark:text-stone-100">{money(sale.total)}</p>
+                    <p className="mt-1 text-[10px] text-stone-400">{dateTime(sale.createdAt)}</p>
                   </div>
                 </div>
 
@@ -1355,10 +1355,10 @@ export default function CrmSalesPage() {
                     {sale.reviewStatus === "REJECTED" ? <NoSymbolIcon className="h-3 w-3" /> : null}
                     {reviewLabel(sale.reviewStatus)}
                   </span>
-                  <span className="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-700 dark:text-slate-300">
+                  <span className="inline-flex items-center rounded-full bg-stone-100 px-2 py-0.5 text-[10px] font-semibold text-stone-600 dark:bg-stone-700 dark:text-stone-300">
                     {sale.paymentMethod || sale.detectedProvider || "Sin método"}
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2 py-0.5 text-[10px] font-semibold text-sky-700 dark:bg-sky-500/10 dark:text-sky-300">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-brand-surface px-2 py-0.5 text-[10px] font-semibold text-brand-ink dark:bg-brand/10 dark:text-brand-ink">
                     {sale.deliveryMethod === "PICKUP" ? <BuildingStorefrontIcon className="h-3 w-3" /> : null}
                     {sale.deliveryMethod === "SHALOM" ? (
                       <Image src="/img/shalom-delivery.png" alt="Shalom" width={12} height={12} className="h-3 w-3 rounded-sm object-cover" />
@@ -1371,12 +1371,12 @@ export default function CrmSalesPage() {
                 </div>
 
                 <div className="mt-2 flex items-end justify-between gap-3">
-                  <div className="min-w-0 text-[11px] leading-4 text-slate-500 dark:text-slate-400">
+                  <div className="min-w-0 text-[11px] leading-4 text-stone-500 dark:text-stone-400">
                     <p className="truncate">{sale.branch || "Sin sucursal"}</p>
                     <p className="truncate">{sale.receiptType} · {sale.number}</p>
                   </div>
                   {showActions ? <div className="flex shrink-0 gap-1">
-                    <Button size="icon-sm" className="bg-blue-600 text-white shadow-sm hover:bg-blue-700" title="Ver detalle" aria-label="Ver detalle" onClick={() => setDetailSale(sale)}><EyeIcon /></Button>
+                    <Button size="icon-sm" className="bg-brand text-white shadow-sm hover:bg-brand" title="Ver detalle" aria-label="Ver detalle" onClick={() => setDetailSale(sale)}><EyeIcon /></Button>
                     {isAdmin && sale.source === "IA_KIMENTS" && sale.reviewStatus === "PENDING" ? <Button size="icon-sm" className="bg-amber-500 text-white shadow-sm hover:bg-amber-600" title="Validar pago" aria-label="Validar pago" onClick={() => setSelected(sale)}><ShieldCheckIcon /></Button> : null}
                     {canChat ? <Button size="icon-sm" className="bg-emerald-600 text-white shadow-sm hover:bg-emerald-700" disabled={!(sale.whatsappPhone || sale.customerPhone) || openingChatId === sale.saleId} title={!(sale.whatsappPhone || sale.customerPhone) ? "Sin celular registrado" : "Chatear"} aria-label="Chatear" onClick={() => void openShippingChat(sale)}><ChatBubbleLeftRightIcon className={cn(openingChatId === sale.saleId && "animate-pulse")} /></Button> : null}
                   </div> : null}
@@ -1388,18 +1388,18 @@ export default function CrmSalesPage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between border-t border-slate-100 px-3 pb-3 pt-3 dark:border-slate-700/60 sm:px-0 sm:pb-0">
+          <div className="flex items-center justify-between border-t border-stone-100 px-3 pb-3 pt-3 dark:border-stone-700/60 sm:px-0 sm:pb-0">
             <p className="text-xs text-muted-foreground">
               {data.totalElements} ventas
             </p>
             <div className="hidden items-center gap-2 lg:flex">
-              <button type="button" disabled={page <= 0 || loading} onClick={() => setPage((current) => Math.max(0, current - 1))} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800" aria-label="Página anterior" title="Página anterior">
+              <button type="button" disabled={page <= 0 || loading} onClick={() => setPage((current) => Math.max(0, current - 1))} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-stone-300 text-stone-600 transition-colors hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800" aria-label="Página anterior" title="Página anterior">
                 <ChevronLeftIcon className="h-4 w-4" />
               </button>
               <span className="min-w-16 text-center text-xs font-semibold tabular-nums text-foreground">
                 {data.totalPages > 0 ? `${data.page + 1} / ${data.totalPages}` : "0 / 0"}
               </span>
-              <button type="button" disabled={page + 1 >= data.totalPages || loading} onClick={() => setPage((current) => current + 1)} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-300 text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800" aria-label="Página siguiente" title="Página siguiente">
+              <button type="button" disabled={page + 1 >= data.totalPages || loading} onClick={() => setPage((current) => current + 1)} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-stone-300 text-stone-600 transition-colors hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-40 dark:border-stone-700 dark:text-stone-300 dark:hover:bg-stone-800" aria-label="Página siguiente" title="Página siguiente">
                 <ChevronRightIcon className="h-4 w-4" />
               </button>
             </div>

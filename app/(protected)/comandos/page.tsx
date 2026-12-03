@@ -10,7 +10,7 @@ import {
   PlusIcon,
   TrashIcon,
   XMarkIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
@@ -266,7 +266,7 @@ export default function ComandosPage() {
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           placeholder="Buscar /comando"
-          className="h-11 w-full rounded-xl border border-border bg-background pl-10 pr-4 text-sm outline-none focus:ring-2 focus:ring-blue-500/30"
+          className="h-11 w-full rounded-xl border border-border bg-background pl-10 pr-4 text-sm outline-none focus:ring-2 focus:ring-brand-accent/30"
         />
       </div>
 
@@ -285,7 +285,7 @@ export default function ComandosPage() {
             <article key={command.id} className="group rounded-2xl border border-border bg-background p-5 shadow-sm transition-shadow hover:shadow-md">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="truncate font-mono text-base font-bold text-blue-600 dark:text-blue-400">/{command.keyword}</p>
+                  <p className="truncate font-mono text-base font-bold text-brand-ink dark:text-brand-ink">/{command.keyword}</p>
                   <p className="mt-1 text-xs text-muted-foreground">{command.blocks.length} bloque{command.blocks.length === 1 ? "" : "s"} · Creado por {command.createdBy}</p>
                 </div>
                 <div className="flex gap-1">
@@ -321,8 +321,8 @@ export default function ComandosPage() {
           <div className="space-y-4">
             <div>
               <label className="mb-1.5 block text-sm font-medium">Comando</label>
-              <div className="flex h-11 items-center rounded-xl border border-border bg-background px-3 focus-within:ring-2 focus-within:ring-blue-500/30">
-                <span className="font-mono font-bold text-blue-600">/</span>
+              <div className="flex h-11 items-center rounded-xl border border-border bg-background px-3 focus-within:ring-2 focus-within:ring-brand-accent/30">
+                <span className="font-mono font-bold text-brand-ink">/</span>
                 <input value={keyword} onChange={(event) => setKeyword(event.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ""))} maxLength={40} placeholder="preventa" className="min-w-0 flex-1 bg-transparent px-1 font-mono text-sm outline-none" />
               </div>
             </div>
@@ -337,7 +337,7 @@ export default function ComandosPage() {
                 maxLength={4000}
                 rows={5}
                 placeholder="Escribe el mensaje que recibira el cliente..."
-                className="w-full resize-y rounded-xl border border-border bg-background px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-blue-500/30"
+                className="w-full resize-y rounded-xl border border-border bg-background px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-brand-accent/30"
               />
             </div>
 

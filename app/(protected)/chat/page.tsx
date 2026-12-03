@@ -50,9 +50,9 @@ import {
   SwatchIcon,
   TrashIcon,
   XMarkIcon,
-} from "@heroicons/react/24/outline";
-import { UserIcon as UserIconSolid } from "@heroicons/react/24/solid";
-import { Keyboard } from "lucide-react";
+} from "@/components/icons/heroicons";
+import { UserIcon as UserIconSolid } from "@/components/icons/heroicons-solid";
+import { Keyboard } from "@/components/icons/lucide";
 import { useTheme } from "next-themes";
 import type { EmojiClickData } from "emoji-picker-react";
 import { EmojiStyle, SuggestionMode, Theme } from "emoji-picker-react";
@@ -648,7 +648,7 @@ const getFileBadge = (fileName: string, fileType?: string) => {
     /\.(doc|docx)$/i.test(normalizedName)
   ) {
     return {
-      className: "bg-blue-600 text-white",
+      className: "bg-brand text-white",
       label: "DOC",
     };
   }
@@ -676,7 +676,7 @@ const getFileBadge = (fileName: string, fileType?: string) => {
   }
 
   return {
-    className: "bg-slate-500 text-white",
+    className: "bg-stone-500 text-white",
     label: getFileExtension(fileName),
   };
 };
@@ -831,16 +831,16 @@ function MobileEmojiPanel({
     <div
       ref={panelRef}
       data-testid="mobile-emoji-panel"
-      className="relative z-50 -mx-2 mt-2 flex h-[42dvh] max-h-[380px] min-h-[300px] flex-col overflow-hidden border-t border-slate-200 bg-white text-slate-900 shadow-[0_-12px_30px_rgba(15,23,42,0.12)] dark:border-slate-800 dark:bg-slate-950 dark:text-white dark:shadow-[0_-12px_30px_rgba(0,0,0,0.35)]"
+      className="relative z-50 -mx-2 mt-2 flex h-[42dvh] max-h-[380px] min-h-[300px] flex-col overflow-hidden border-t border-stone-200 bg-white text-stone-900 shadow-[0_-12px_30px_rgba(15,23,42,0.12)] dark:border-stone-800 dark:bg-stone-950 dark:text-white dark:shadow-[0_-12px_30px_rgba(0,0,0,0.35)]"
     >
-      <div className="mx-auto mt-3 h-1.5 w-14 rounded-full bg-slate-300 dark:bg-slate-600" />
+      <div className="mx-auto mt-3 h-1.5 w-14 rounded-full bg-stone-300 dark:bg-stone-600" />
 
-      <div className="flex shrink-0 items-center justify-between gap-3 px-4 py-3 text-slate-500 dark:text-slate-300">
+      <div className="flex shrink-0 items-center justify-between gap-3 px-4 py-3 text-stone-500 dark:text-stone-300">
         <MagnifyingGlassIcon className="h-6 w-6 shrink-0" />
-        <div className="flex h-11 flex-1 items-center justify-center rounded-full border border-slate-200 bg-slate-100 p-1 dark:border-slate-700 dark:bg-slate-900">
+        <div className="flex h-11 flex-1 items-center justify-center rounded-full border border-stone-200 bg-stone-100 p-1 dark:border-stone-700 dark:bg-stone-900">
           <button
             type="button"
-            className="flex h-9 w-24 items-center justify-center rounded-full bg-white text-slate-900 shadow-sm dark:bg-slate-800 dark:text-white dark:shadow-none"
+            className="flex h-9 w-24 items-center justify-center rounded-full bg-white text-stone-900 shadow-sm dark:bg-stone-800 dark:text-white dark:shadow-none"
             aria-label="Emojis"
           >
             <FaceSmileIcon className="h-6 w-6" />
@@ -852,7 +852,7 @@ function MobileEmojiPanel({
           onTouchMove={handleActionTouchMove}
           onMouseDown={(event) => runMouseAction(event, onBackspace)}
           onClick={(event) => runKeyboardAction(event, onBackspace)}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-stone-500 transition-colors hover:bg-stone-100 hover:text-stone-900 dark:text-stone-300 dark:hover:bg-stone-800 dark:hover:text-white"
           aria-label="Borrar emoji"
         >
           <BackspaceIcon className="h-6 w-6" />
@@ -873,7 +873,7 @@ function MobileEmojiPanel({
               onClick={(event) =>
                 runKeyboardAction(event, () => onEmojiSelect(emoji))
               }
-              className="flex aspect-square items-center justify-center rounded-xl text-[2rem] leading-none transition-colors hover:bg-slate-100 active:bg-slate-200 dark:hover:bg-slate-800 dark:active:bg-slate-700"
+              className="flex aspect-square items-center justify-center rounded-xl text-[2rem] leading-none transition-colors hover:bg-stone-100 active:bg-stone-200 dark:hover:bg-stone-800 dark:active:bg-stone-700"
               aria-label={`Insertar emoji ${emoji}`}
             >
               {emoji}
@@ -882,7 +882,7 @@ function MobileEmojiPanel({
         </div>
       </div>
 
-      <div className="grid shrink-0 grid-cols-5 border-t border-slate-200 bg-white px-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 dark:border-slate-800 dark:bg-slate-950">
+      <div className="grid shrink-0 grid-cols-5 border-t border-stone-200 bg-white px-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 dark:border-stone-800 dark:bg-stone-950">
         {mobileEmojiCategories.map((category) => {
           const Icon = category.icon;
           const selected = category.id === selectedCategory.id;
@@ -901,8 +901,8 @@ function MobileEmojiPanel({
               }
               className={`mx-auto flex h-11 w-11 items-center justify-center rounded-full transition-colors ${
                 selected
-                  ? "bg-slate-900 text-white dark:bg-slate-800"
-                  : "text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:text-slate-500 dark:hover:bg-slate-900 dark:hover:text-slate-300"
+                  ? "bg-stone-900 text-white dark:bg-stone-800"
+                  : "text-stone-400 hover:bg-stone-100 hover:text-stone-700 dark:text-stone-500 dark:hover:bg-stone-900 dark:hover:text-stone-300"
               }`}
               aria-label={category.label}
               aria-pressed={selected}
@@ -951,14 +951,14 @@ function AgentConversationStatus({ state, expiresAt }: { state: string | null; e
   }, [calculateRemaining, expiresAt]);
 
   return (
-    <span className="mt-1.5 inline-flex max-w-full items-center gap-1.5 rounded-full border border-sky-200/80 bg-sky-50 px-2 py-1 text-left text-[10px] font-semibold leading-none text-sky-800 shadow-sm dark:border-sky-800 dark:bg-sky-950/70 dark:text-sky-200">
+    <span className="mt-1.5 inline-flex max-w-full items-center gap-1.5 rounded-full border border-brand-line/80 bg-brand-surface px-2 py-1 text-left text-[10px] font-semibold leading-none text-brand-ink shadow-sm dark:border-brand-accent dark:bg-brand-surface/70 dark:text-brand-ink">
       <span className="relative flex h-2 w-2 shrink-0">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-50" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-sky-500" />
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-50" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-brand" />
       </span>
       <span className="truncate">{AGENT_STATE_LABELS[state ?? ""] ?? "IA Kiments atendiendo"}</span>
       {expiresAt && remaining > 0 && (
-        <span className="shrink-0 rounded-full bg-sky-100 px-1.5 py-0.5 font-bold tabular-nums text-sky-700 dark:bg-sky-900 dark:text-sky-100">
+        <span className="shrink-0 rounded-full bg-brand-surface px-1.5 py-0.5 font-bold tabular-nums text-brand-ink dark:bg-brand-surface dark:text-brand-ink">
           {formatAudioDuration(remaining)}
         </span>
       )}
@@ -1147,7 +1147,7 @@ function MessageStatusChecks({ status }: { status?: ChatMessage["status"] }) {
 
   if (status === "read") {
     return (
-      <span className="relative inline-flex w-4 text-sky-500">
+      <span className="relative inline-flex w-4 text-brand-ink">
         <CheckIcon className="h-3 w-3" />
         <CheckIcon className="-ml-1.5 h-3 w-3" />
       </span>
@@ -1799,7 +1799,7 @@ function MessageBubble({
         <MessageSenderLabel item={item} />
         <MessageQuotePreview quote={item.replyTo} />
         {item.aiGenerated && (
-          <span className="mb-1 inline-flex rounded bg-blue-500/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase text-blue-700 dark:text-blue-300">
+          <span className="mb-1 inline-flex rounded bg-brand/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase text-brand-ink dark:text-brand-ink">
             IA Kiments
           </span>
         )}
@@ -1952,7 +1952,7 @@ function PdfFirstPagePreview({
         <p className="max-w-xs break-words text-center text-sm font-semibold">
           {attachment.name}
         </p>
-        <p className="mt-2 text-xs text-slate-500">
+        <p className="mt-2 text-xs text-stone-500">
           {formatFileSize(attachment.size)}
         </p>
       </div>
@@ -1962,7 +1962,7 @@ function PdfFirstPagePreview({
   return (
     <div className={`relative ${className ?? ""}`}>
       {!loaded && !failed && (
-        <div className="absolute inset-0 flex items-center justify-center bg-white text-xs font-semibold text-slate-500">
+        <div className="absolute inset-0 flex items-center justify-center bg-white text-xs font-semibold text-stone-500">
           Cargando PDF...
         </div>
       )}
@@ -4785,14 +4785,14 @@ function SalesChatPage() {
                   onClick={() => void loadAvailableTags()}
                   className={cn(
                     "relative h-9 w-9 rounded-full hover:bg-muted",
-                    selectedTagFilterId ? "bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-300" : "text-muted-foreground hover:text-foreground",
+                    selectedTagFilterId ? "bg-brand-surface text-brand-ink dark:bg-brand-surface/40 dark:text-brand-ink" : "text-muted-foreground hover:text-foreground",
                   )}
                   aria-label="Filtrar chats por etiqueta"
                   title="Filtrar por etiqueta"
                 >
                   <FunnelIcon className="h-4 w-4" />
                   {selectedTagFilterId && (
-                    <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-blue-500" />
+                    <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-brand" />
                   )}
                 </Button>
               </DropdownMenuTrigger>
@@ -4802,7 +4802,7 @@ function SalesChatPage() {
                   className="flex items-center justify-between text-xs"
                 >
                   Todas las etiquetas
-                  {!selectedTagFilterId && <CheckIcon className="h-4 w-4 text-blue-600" />}
+                  {!selectedTagFilterId && <CheckIcon className="h-4 w-4 text-brand-ink" />}
                 </DropdownMenuItem>
                 {tagsLoading ? (
                   <div className="px-2 py-3 text-center text-xs text-muted-foreground">Cargando etiquetas...</div>
@@ -4819,7 +4819,7 @@ function SalesChatPage() {
                         <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: tag.color }} />
                         <span className="truncate">{tag.label}</span>
                       </span>
-                      {selectedTagFilterId === tag.id && <CheckIcon className="h-4 w-4 shrink-0 text-blue-600" />}
+                      {selectedTagFilterId === tag.id && <CheckIcon className="h-4 w-4 shrink-0 text-brand-ink" />}
                     </DropdownMenuItem>
                   ))
                 )}
@@ -4884,7 +4884,7 @@ function SalesChatPage() {
                 className={cn(
                   "group inline-flex min-h-9 w-[126px] shrink-0 items-center gap-2 rounded-xl border px-2.5 text-left text-xs font-semibold transition-all",
                   activeFilter === "agent"
-                    ? "border-sky-200 bg-sky-50 text-sky-800 shadow-sm dark:border-sky-800 dark:bg-sky-950/70 dark:text-sky-200"
+                    ? "border-brand-line bg-brand-surface text-brand-ink shadow-sm dark:border-brand-accent dark:bg-brand-surface/70 dark:text-brand-ink"
                     : "border-transparent text-muted-foreground hover:bg-background/70 hover:text-foreground",
                 )}
               >
@@ -4892,7 +4892,7 @@ function SalesChatPage() {
                 <span className="min-w-0 flex-1 truncate">IA Kiments</span>
                 <span className={cn(
                   "inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 text-[10px] font-bold tabular-nums",
-                  activeFilter === "agent" ? "bg-sky-600 text-white" : "bg-background text-muted-foreground",
+                  activeFilter === "agent" ? "bg-brand text-white" : "bg-background text-muted-foreground",
                 )}>
                   {agentConversationCount}
                 </span>
@@ -4905,7 +4905,7 @@ function SalesChatPage() {
                 className={cn(
                   "group inline-flex min-h-9 w-[126px] shrink-0 items-center gap-2 rounded-xl border px-2.5 text-left text-xs font-semibold transition-all",
                   activeFilter === "mine"
-                    ? "border-violet-200 bg-violet-50 text-violet-800 shadow-sm dark:border-violet-800 dark:bg-violet-950/70 dark:text-violet-200"
+                    ? "border-brand-line bg-brand-surface text-brand-ink shadow-sm dark:border-brand-accent dark:bg-brand-surface/70 dark:text-brand-ink"
                     : "border-transparent text-muted-foreground hover:bg-background/70 hover:text-foreground",
                 )}
               >
@@ -4913,7 +4913,7 @@ function SalesChatPage() {
                 <span className="min-w-0 flex-1 truncate">Tus chats</span>
                 <span className={cn(
                   "inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1.5 text-[10px] font-bold tabular-nums",
-                  activeFilter === "mine" ? "bg-violet-600 text-white" : "bg-background text-muted-foreground",
+                  activeFilter === "mine" ? "bg-brand text-white" : "bg-background text-muted-foreground",
                 )}>
                   {mineConversationCount}
                 </span>
@@ -4970,7 +4970,7 @@ function SalesChatPage() {
                 className={cn(
                   "inline-flex h-8 items-center gap-2 rounded-full border px-3 text-[11px] font-semibold transition-colors",
                   unreadOnly
-                    ? "border-blue-500 bg-blue-500 text-white shadow-sm"
+                    ? "border-brand-accent bg-brand text-white shadow-sm"
                     : "border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
@@ -5170,7 +5170,7 @@ function SalesChatPage() {
                   type="button"
                   onClick={() => void handleEnableAgentCurrent()}
                   disabled={isConversationActionPending}
-                  className="h-8 rounded-full bg-sky-600 px-3 text-[10px] font-bold text-white shadow-sm hover:bg-sky-700 disabled:opacity-60 md:h-10 md:px-5 md:text-xs"
+                  className="h-8 rounded-full bg-brand px-3 text-[10px] font-bold text-white shadow-sm hover:bg-brand disabled:opacity-60 md:h-10 md:px-5 md:text-xs"
                   aria-label="Habilitar IA Kiments"
                   title="Habilitar IA Kiments"
                 >
@@ -5322,7 +5322,7 @@ function SalesChatPage() {
           {showQuickCommandMenu && (
             <div className="absolute bottom-full left-2 right-2 z-40 mb-2 overflow-hidden rounded-2xl border border-border bg-background shadow-2xl md:left-3 md:right-auto md:w-[440px]">
               <div className="flex items-center gap-2 border-b border-border px-4 py-2.5 text-xs font-semibold text-muted-foreground">
-                <BoltIcon className="h-4 w-4 text-blue-500" />
+                <BoltIcon className="h-4 w-4 text-brand-ink" />
                 Mensajes rapidos
               </div>
               {quickMessagesLoading ? (
@@ -5349,7 +5349,7 @@ function SalesChatPage() {
                         onClick={() => void sendQuickMessage(command)}
                         className={cn(
                           "mb-1 flex w-full flex-col rounded-xl px-3 py-3 text-left transition-colors last:mb-0 disabled:cursor-wait disabled:opacity-60",
-                          index === quickCommandIndex ? "bg-blue-50 dark:bg-blue-500/10" : "hover:bg-muted",
+                          index === quickCommandIndex ? "bg-brand-surface dark:bg-brand/10" : "hover:bg-muted",
                         )}
                       >
                         <span className="flex w-full items-center justify-between gap-3">
@@ -5802,19 +5802,19 @@ function SalesChatPage() {
           </div>
         )}
         {activeAttachment && (
-        <div className="absolute inset-0 z-50 flex flex-col bg-[#f7f5f2] text-slate-900 dark:bg-[#111b21] dark:text-white">
-          <header className="flex h-14 shrink-0 items-center gap-3 border-b border-slate-200/80 px-4 dark:border-white/10">
+        <div className="absolute inset-0 z-50 flex flex-col bg-[#f7f5f2] text-stone-900 dark:bg-[#111b21] dark:text-white">
+          <header className="flex h-14 shrink-0 items-center gap-3 border-b border-stone-200/80 px-4 dark:border-white/10">
             <button
               type="button"
               onClick={closeAttachmentPreview}
-              className="flex h-10 w-10 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-black/5 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-stone-600 transition-colors hover:bg-black/5 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-white/10 dark:hover:text-white"
               aria-label="Cerrar vista previa"
             >
               <XMarkIcon className="h-6 w-6" />
             </button>
             <div className="min-w-0 flex-1 text-center">
               <p className="truncate text-sm font-semibold">{activeAttachment.name}</p>
-              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-0.5 text-xs text-stone-500 dark:text-stone-400">
                 {pendingAttachments.length} archivo
                 {pendingAttachments.length === 1 ? "" : "s"}
               </p>
@@ -5854,20 +5854,20 @@ function SalesChatPage() {
                 />
               </div>
             ) : (
-              <div className="mx-auto flex w-full max-w-sm flex-col items-center rounded-lg bg-white p-8 text-center text-slate-900 shadow-2xl">
+              <div className="mx-auto flex w-full max-w-sm flex-col items-center rounded-lg bg-white p-8 text-center text-stone-900 shadow-2xl">
                 <DocumentIcon className="mb-4 h-16 w-16 text-emerald-600" />
                 <p className="break-words text-sm font-semibold">
                   {activeAttachment.name}
                 </p>
-                <p className="mt-2 text-xs text-slate-500">
+                <p className="mt-2 text-xs text-stone-500">
                   {formatFileSize(activeAttachment.size)}
                 </p>
               </div>
             )}
           </div>
 
-          <div className="shrink-0 border-t border-slate-200/80 bg-[#f7f5f2] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 dark:border-white/10 dark:bg-[#111b21]">
-            <div className="mx-auto mb-4 flex max-w-2xl items-center gap-2 rounded-lg bg-white px-4 py-2 text-slate-900 shadow-sm dark:bg-[#2a3942] dark:text-slate-100 dark:shadow-none">
+          <div className="shrink-0 border-t border-stone-200/80 bg-[#f7f5f2] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 dark:border-white/10 dark:bg-[#111b21]">
+            <div className="mx-auto mb-4 flex max-w-2xl items-center gap-2 rounded-lg bg-white px-4 py-2 text-stone-900 shadow-sm dark:bg-[#2a3942] dark:text-stone-100 dark:shadow-none">
               <input
                 value={attachmentCaption}
                 onChange={(event) => setAttachmentCaption(event.target.value)}
@@ -5878,9 +5878,9 @@ function SalesChatPage() {
                   }
                 }}
                 placeholder="Escribe un mensaje"
-                className="h-9 min-w-0 flex-1 border-0 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-500 dark:text-white dark:placeholder:text-slate-400"
+                className="h-9 min-w-0 flex-1 border-0 bg-transparent text-sm text-stone-900 outline-none placeholder:text-stone-500 dark:text-white dark:placeholder:text-stone-400"
               />
-              <FaceSmileIcon className="h-5 w-5 shrink-0 text-slate-500 dark:text-slate-300" />
+              <FaceSmileIcon className="h-5 w-5 shrink-0 text-stone-500 dark:text-stone-300" />
             </div>
 
             <div className="flex items-center justify-center gap-2">
@@ -5893,7 +5893,7 @@ function SalesChatPage() {
                       key={attachment.id}
                       type="button"
                       onClick={() => setActiveAttachmentId(attachment.id)}
-                      className={`relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-md border-2 bg-white text-slate-900 ${
+                      className={`relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-md border-2 bg-white text-stone-900 ${
                         selected ? "border-emerald-500" : "border-transparent"
                       }`}
                       aria-label={`Ver ${attachment.name}`}
@@ -5957,7 +5957,7 @@ function SalesChatPage() {
                 <button
                   type="button"
                   onClick={handleAttachFileClick}
-                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-md border border-slate-300 text-slate-700 transition-colors hover:bg-black/5 dark:border-white/30 dark:text-white dark:hover:bg-white/10"
+                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-md border border-stone-300 text-stone-700 transition-colors hover:bg-black/5 dark:border-white/30 dark:text-white dark:hover:bg-white/10"
                   aria-label="Agregar otro archivo"
                 >
                   <PlusIcon className="h-7 w-7" />
@@ -5976,12 +5976,12 @@ function SalesChatPage() {
         </div>
         )}
         {imagePreview && (
-          <div className="fixed inset-0 z-[80] flex flex-col bg-[#f7f5f2] text-slate-900 dark:bg-black dark:text-white">
-            <header className="flex h-14 shrink-0 items-center gap-3 border-b border-slate-200/80 px-4 dark:border-white/10">
+          <div className="fixed inset-0 z-[80] flex flex-col bg-[#f7f5f2] text-stone-900 dark:bg-black dark:text-white">
+            <header className="flex h-14 shrink-0 items-center gap-3 border-b border-stone-200/80 px-4 dark:border-white/10">
               <button
                 type="button"
                 onClick={() => setImagePreview(null)}
-                className="flex h-10 w-10 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-black/5 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-stone-600 transition-colors hover:bg-black/5 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-white/10 dark:hover:text-white"
                 aria-label="Cerrar imagen"
               >
                 <XMarkIcon className="h-6 w-6" />
@@ -5992,7 +5992,7 @@ function SalesChatPage() {
               <a
                 href={imagePreview.url}
                 download={imagePreview.alt}
-                className="flex h-10 w-10 items-center justify-center rounded-full text-slate-600 transition-colors hover:bg-black/5 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full text-stone-600 transition-colors hover:bg-black/5 hover:text-stone-950 dark:text-stone-300 dark:hover:bg-white/10 dark:hover:text-white"
                 aria-label={`Descargar ${imagePreview.alt}`}
               >
                 <ArrowDownTrayIcon className="h-5 w-5" />
@@ -6008,10 +6008,10 @@ function SalesChatPage() {
         )}
         {isDraggingFiles && !activeAttachment && !imagePreview && (
           <div className="pointer-events-none absolute inset-0 z-[45] flex items-center justify-center bg-emerald-500/10 p-6 backdrop-blur-[2px]">
-            <div className="rounded-2xl border-2 border-dashed border-emerald-500 bg-white/95 px-8 py-6 text-center text-slate-900 shadow-2xl dark:bg-slate-950/95 dark:text-white">
+            <div className="rounded-2xl border-2 border-dashed border-emerald-500 bg-white/95 px-8 py-6 text-center text-stone-900 shadow-2xl dark:bg-stone-950/95 dark:text-white">
               <DocumentPlusIcon className="mx-auto h-12 w-12 text-emerald-500" />
               <p className="mt-3 text-base font-semibold">Suelta tus archivos aqui</p>
-              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
                 Se abriran en la vista previa antes de enviar
               </p>
             </div>

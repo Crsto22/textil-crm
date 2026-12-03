@@ -13,7 +13,7 @@ import {
   PaperAirplaneIcon,
   PlayIcon,
   TrashIcon,
-} from "@heroicons/react/24/outline"
+} from "@/components/icons/heroicons"
 import { useTheme } from "next-themes"
 
 import { cn } from "@/lib/utils"

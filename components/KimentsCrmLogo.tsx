@@ -1,6 +1,6 @@
 "use client"
 
-import { ChatBubbleLeftRightIcon } from "@heroicons/react/24/solid"
+import { ChatBubbleLeftRightIcon } from "@/components/icons/heroicons-solid"
 import { KimentsLogo } from "@/components/KimentsLogo"
 import { cn } from "@/lib/utils"
 

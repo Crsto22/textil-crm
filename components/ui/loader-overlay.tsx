@@ -23,7 +23,7 @@ export function LoaderOverlay({
       <div className="flex flex-col items-center gap-6 px-10 py-9">
         <KimentsCrmLogo size="lg" />
         <span
-          className="h-8 w-8 animate-spin rounded-full border-2 border-blue-500 border-t-transparent dark:border-blue-400 dark:border-t-transparent"
+          className="h-8 w-8 animate-spin rounded-full border-2 border-brand-accent border-t-transparent dark:border-brand-accent dark:border-t-transparent"
           aria-hidden="true"
         />
       </div>
